@@ -1,338 +1,219 @@
-import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import Lightbox from 'yet-another-react-lightbox';
-import Download from 'yet-another-react-lightbox/plugins/download';
-import 'yet-another-react-lightbox/styles.css';
-import { storage, db } from './firebase';
-import { ref, uploadBytes, getDownloadURL } from 'firebase/storage';
-import { collection, addDoc, getDocs, orderBy, query } from 'firebase/firestore';
+import React, { useState } from 'react';
+import Countdown from 'react-countdown';
+import { motion } from 'framer-motion';
+import { MapPin, Calendar, Clock, Heart } from 'lucide-react';
+import { db } from './firebase'; 
+import { collection, addDoc } from 'firebase/firestore';
+import confetti from 'canvas-confetti'; // අලුතින් එකතු කරන ලදී
 
-const preloadedPhotos = [
-  // Wedding Photos
-  {
-    id: 'pre-1',
-    url: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=800',
-    title: 'Wedding Ceremony',
-    category: 'Wedding',
-    isPreloaded: true
-  },
-  {
-    id: 'pre-2',
-    url: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=800',
-    title: 'Beautiful Bride',
-    category: 'Wedding',
-    isPreloaded: true
-  },
-  {
-    id: 'pre-3',
-    url: 'https://images.unsplash.com/photo-1606800052052-a08af7148866?w=800',
-    title: 'Wedding Day',
-    category: 'Wedding',
-    isPreloaded: true
-  },
-  
-  // Pre-shoot Photos
-  {
-    id: 'pre-4',
-    url: 'https://images.unsplash.com/photo-1606216794074-735e91aa2c92?w=800',
-    title: 'Pre-wedding Love',
-    category: 'Pre-shoot',
-    isPreloaded: true
-  },
-  {
-    id: 'pre-5',
-    url: 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=800',
-    title: 'Couple Goals',
-    category: 'Pre-shoot',
-    isPreloaded: true
-  },
-  {
-    id: 'pre-6',
-    url: 'https://images.unsplash.com/photo-1594552072238-3e0f87fa9bd8?w=800',
-    title: 'Love Story',
-    category: 'Pre-shoot',
-    isPreloaded: true
-  },
-  
-  // Homecoming Photos
-  {
-    id: 'pre-7',
-    url: 'https://images.unsplash.com/photo-1464047736614-af63643285bf?w=800',
-    title: 'Homecoming',
-    category: 'Homecoming',
-    isPreloaded: true
-  },
-  {
-    id: 'pre-8',
-    url: 'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=800',
-    title: 'Family Time',
-    category: 'Homecoming',
-    isPreloaded: true
-  },
-];
+// Countdown පෙනුම සකසන කොටස
+const renderer = ({ days, hours, minutes, seconds }) => {
+  return (
+    <div className="flex justify-center gap-4 md:gap-8 my-8">
+      {[
+        { label: 'Days', value: days },
+        { label: 'Hours', value: hours },
+        { label: 'Mins', value: minutes },
+        { label: 'Secs', value: seconds },
+      ].map((item, index) => (
+        <div key={index} className="text-center">
+          <div className="bg-[#3d322a] text-[#d4a373] w-16 h-16 md:w-20 md:h-20 flex items-center justify-center rounded-lg text-2xl md:text-3xl font-bold shadow-xl">
+            {item.value}
+          </div>
+          <p className="text-[10px] uppercase tracking-widest mt-2 text-gray-400">{item.label}</p>
+        </div>
+      ))}
+    </div>
+  );
+};
 
-function App() {
-  const [selectedCategory, setSelectedCategory] = useState('All');
-  const [lightboxOpen, setLightboxOpen] = useState(false);
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [guestPhotos, setGuestPhotos] = useState([]);
-  const [uploading, setUploading] = useState(false);
-  const [uploadProgress, setUploadProgress] = useState('');
+const WeddingInvitation = () => {
+  const [formData, setFormData] = useState({ name: '', contact: '', status: '', message: '' });
+  const [loading, setLoading] = useState(false);
 
-  const allPhotos = [...preloadedPhotos, ...guestPhotos];
-  const categories = ['All', 'Wedding', 'Pre-shoot', 'Homecoming', 'Guest Photos'];
+  // හදවත් වැස්ස ලබා දෙන function එක
+  const fireHeartRain = () => {
+    const duration = 5 * 1000;
+    const animationEnd = Date.now() + duration;
+    const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 9999 };
 
-  useEffect(() => {
-    loadGuestPhotos();
-  }, []);
+    const randomInRange = (min, max) => Math.random() * (max - min) + min;
 
-  const loadGuestPhotos = async () => {
-    try {
-      const q = query(collection(db, 'photos'), orderBy('uploadedAt', 'desc'));
-      const querySnapshot = await getDocs(q);
-      const photos = [];
-      querySnapshot.forEach((doc) => {
-        photos.push({ id: doc.id, ...doc.data() });
-      });
-      setGuestPhotos(photos);
-    } catch (error) {
-      console.error('Error loading photos:', error);
-    }
-  };
+    const interval = setInterval(function() {
+      const timeLeft = animationEnd - Date.now();
 
-  const handlePhotoUpload = async (e) => {
-    const files = Array.from(e.target.files);
-    if (files.length === 0) return;
-
-    setUploading(true);
-    setUploadProgress(`Uploading ${files.length} photo(s)...`);
-
-    try {
-      for (let i = 0; i < files.length; i++) {
-        const file = files[i];
-        const timestamp = Date.now();
-        const fileName = `guest-photos/${timestamp}-${file.name}`;
-        
-        const storageRef = ref(storage, fileName);
-        await uploadBytes(storageRef, file);
-        const downloadURL = await getDownloadURL(storageRef);
-
-        await addDoc(collection(db, 'photos'), {
-          url: downloadURL,
-          title: `Guest Photo`,
-          category: 'Guest Photos',
-          uploadedAt: new Date(),
-          uploadedBy: 'guest'
-        });
-
-        setUploadProgress(`Uploaded ${i + 1}/${files.length}`);
+      if (timeLeft <= 0) {
+        return clearInterval(interval);
       }
 
-      await loadGuestPhotos();
-      setUploadProgress('✅ Upload successful!');
-      setTimeout(() => {
-        setUploading(false);
-        setUploadProgress('');
-      }, 2000);
+      const particleCount = 50 * (timeLeft / duration);
+      
+      confetti({
+        ...defaults,
+        particleCount,
+        origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 },
+        colors: ['#ff0000', '#ff69b4', '#ff1493'], // රතු සහ රෝස පැහැයන්
+      });
+      confetti({
+        ...defaults,
+        particleCount,
+        origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 },
+        colors: ['#ff0000', '#ff69b4', '#ff1493'],
+      });
+    }, 250);
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+    try {
+      await addDoc(collection(db, "rsvp"), {
+        ...formData,
+        submittedAt: new Date()
+      });
+
+      if (formData.status === "Accept") {
+        fireHeartRain(); // හදවත් වැස්ස ක්‍රියාත්මක වේ
+        alert("Yay! ❤️ \nWe are so thrilled to celebrate our big day with you! See you soon!");
+      } else {
+        alert("Thank you for letting us know. \nYou will be missed, but we'll share the memories with you!");
+      }
+
+      setFormData({ name: '', contact: '', status: '', message: '' });
     } catch (error) {
-      console.error('Upload error:', error);
-      setUploadProgress('❌ Upload failed. Please try again.');
-      setTimeout(() => {
-        setUploading(false);
-        setUploadProgress('');
-      }, 3000);
+      alert("Oops! Something went wrong. Please try again.");
     }
-  };
-
-  const filteredPhotos =
-    selectedCategory === 'All'
-      ? allPhotos
-      : allPhotos.filter((p) => p.category === selectedCategory);
-
-  const downloadPhoto = (url, name) => {
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = name;
-    link.target = '_blank';
-    link.click();
-  };
-
-  const downloadAll = () => {
-    filteredPhotos.forEach((photo, i) => {
-      setTimeout(() => {
-        downloadPhoto(photo.url, `${photo.category}-${i + 1}.jpg`);
-      }, i * 800);
-    });
+    setLoading(false);
   };
 
   return (
-    <div className="min-h-screen bg-black text-white">
-      {/* Header */}
-      <header className="fixed top-0 w-full bg-black/80 backdrop-blur-md z-40 py-4">
-        <div className="container mx-auto px-4 flex justify-between items-center">
-          <h1 className="text-2xl md:text-3xl font-bold text-yellow-400">
-            📸 Wedding Gallery
-          </h1>
+    <div className="min-h-screen bg-[#fdf8f0] font-serif text-[#5d4037] selection:bg-[#d4a373] selection:text-white">
+      
+      {/* --- HERO SECTION --- */}
+      <section className="relative h-screen flex flex-col items-center justify-center text-center px-4 overflow-hidden">
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }} 
+          whileInView={{ opacity: 1, y: 0 }}
+          className="z-10"
+        >
+          <span className="text-sm tracking-[0.3em] uppercase mb-6 block">Nimesh & Dasunika</span>
           
-          <label className="bg-yellow-400 text-black px-4 md:px-6 py-2 rounded-full font-bold cursor-pointer hover:bg-yellow-500 transition text-sm md:text-base">
-            📤 Share Your Beautiful Captures
-            <input
-              type="file"
-              multiple
-              accept="image/*"
-              capture="environment"
-              onChange={handlePhotoUpload}
-              className="hidden"
-              disabled={uploading}
+          <div className="w-64 h-64 mx-auto mb-8 bg-[#f5e6d3] rounded-full flex items-center justify-center border-4 border-white shadow-inner">
+             <Heart className="text-[#d4a373] animate-pulse" size={80} />
+          </div>
+
+          <h1 className="text-5xl md:text-7xl font-light tracking-tighter mb-4 uppercase">Nimesh <span className="text-[#d4a373]">&</span> Dasunika</h1>
+          <div className="h-[1px] w-32 bg-[#d4a373] mx-auto my-6"></div>
+          <p className="text-lg tracking-widest uppercase italic">Monday, June 01, 2026</p>
+          <p className="mt-2 text-gray-500 uppercase text-xs tracking-widest italic">Celebrating our love story</p>
+        </motion.div>
+      </section>
+
+      {/* --- COUNTDOWN SECTION --- */}
+      <section className="bg-[#2d241e] py-20 px-4 text-center text-white">
+        <h3 className="text-sm tracking-[0.4em] uppercase mb-10 opacity-70 italic">Counting down to the big day</h3>
+        <Countdown date={new Date("2026-06-01T10:00:00")} renderer={renderer} />
+      </section>
+
+      {/* --- EVENT DETAILS --- */}
+      <section className="py-24 px-6 max-w-4xl mx-auto text-center">
+        <motion.div whileInView={{ opacity: 1 }} initial={{ opacity: 0 }}>
+          <h2 className="text-3xl md:text-4xl mb-12 font-light uppercase tracking-widest">Wedding Ceremony</h2>
+          
+          <div className="grid md:grid-cols-3 gap-12 mb-16 text-sm tracking-wide">
+            <div className="flex flex-col items-center">
+              <Calendar className="mb-4 text-[#d4a373]" size={30} />
+              <p className="font-bold uppercase mb-1">Date</p>
+              <p>June 01, 2026</p>
+            </div>
+            <div className="flex flex-col items-center">
+              <Clock className="mb-4 text-[#d4a373]" size={30} />
+              <p className="font-bold uppercase mb-1">Time</p>
+              <p>10:00 AM Onwards</p>
+            </div>
+            <div className="flex flex-col items-center">
+              <MapPin className="mb-4 text-[#d4a373]" size={30} />
+              <p className="font-bold uppercase mb-1">Location</p>
+              <p>Bandarawela</p>
+            </div>
+          </div>
+
+          <a 
+            href="https://maps.google.com/?q=Bandarawela" 
+            target="_blank"
+            rel="noreferrer"
+            className="inline-block bg-[#d4a373] hover:bg-[#b58a5f] text-white px-10 py-4 rounded-full transition-all duration-300 shadow-lg uppercase text-xs tracking-[0.2em]"
+          >
+            Get Directions
+          </a>
+        </motion.div>
+      </section>
+
+      {/* --- RSVP FORM --- */}
+      <section className="bg-white py-24 px-6 shadow-2xl rounded-t-[50px] md:rounded-t-[100px]">
+        <div className="max-w-md mx-auto">
+          <div className="text-center mb-12">
+            <h2 className="text-4xl font-light mb-2 uppercase tracking-tighter">Please Confirm</h2>
+            <p className="text-sm text-gray-400 italic">Kindly respond by May 15, 2026</p>
+          </div>
+
+          <form onSubmit={handleSubmit} className="space-y-8">
+            <input 
+              type="text" required placeholder="YOUR FULL NAME"
+              className="w-full border-b border-gray-200 py-3 focus:border-[#d4a373] outline-none transition-colors text-sm uppercase tracking-widest"
+              value={formData.name}
+              onChange={(e) => setFormData({...formData, name: e.target.value})}
             />
-          </label>
-        </div>
-      </header>
 
-      {/* Upload Progress */}
-      {uploading && (
-        <div className="fixed top-20 left-1/2 transform -translate-x-1/2 bg-yellow-400 text-black px-6 py-3 rounded-lg font-bold z-50 shadow-2xl animate-pulse">
-          {uploadProgress}
-        </div>
-      )}
+            <div className="flex gap-8 justify-center py-4">
+              <label className="flex items-center gap-2 cursor-pointer group">
+                <input type="radio" name="status" value="Accept" required 
+                  checked={formData.status === "Accept"}
+                  onChange={(e) => setFormData({...formData, status: e.target.value})} 
+                  className="accent-[#d4a373] w-4 h-4" 
+                />
+                <span className="text-sm uppercase tracking-widest group-hover:text-[#d4a373] transition-colors">Joyfully Accept</span>
+              </label>
+              <label className="flex items-center gap-2 cursor-pointer group">
+                <input type="radio" name="status" value="Decline" 
+                  checked={formData.status === "Decline"}
+                  onChange={(e) => setFormData({...formData, status: e.target.value})} 
+                  className="accent-[#d4a373] w-4 h-4" 
+                />
+                <span className="text-sm uppercase tracking-widest group-hover:text-[#d4a373] transition-colors">Regretfully Decline</span>
+              </label>
+            </div>
 
-      {/* Hero */}
-      <div className="relative h-screen flex items-center justify-center">
-        <div
-          className="absolute inset-0 bg-cover bg-center opacity-30"
-          style={{ backgroundImage: `url(${allPhotos[0]?.url})` }}
-        />
-        <div className="relative z-10 text-center px-4">
-          <motion.h1
-            initial={{ y: 50, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            className="text-5xl md:text-7xl font-bold mb-6 text-yellow-400"
-          >
-            💑 Our Wedding
-          </motion.h1>
-          <motion.p
-            initial={{ y: 30, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ delay: 0.3 }}
-            className="text-2xl mb-4"
-          >
-            {allPhotos.length} Beautiful Moments
-          </motion.p>
-          <motion.p
-            initial={{ y: 30, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ delay: 0.4 }}
-            className="text-lg text-gray-300 mb-8"
-          >
-            {preloadedPhotos.length} Official Photos • {guestPhotos.length} Guest Photos
-          </motion.p>
-          <motion.a
-            href="#gallery"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.6 }}
-            className="inline-block bg-yellow-400 text-black px-8 py-4 rounded-full font-bold text-lg hover:bg-yellow-500"
-          >
-            View Photos
-          </motion.a>
-        </div>
-      </div>
+            <input 
+                type="text" placeholder="CONTACT NUMBER"
+                className="w-full border-b border-gray-200 py-3 focus:border-[#d4a373] outline-none transition-colors text-sm tracking-widest"
+                value={formData.contact}
+                onChange={(e) => setFormData({...formData, contact: e.target.value})}
+            />
 
-      {/* Gallery */}
-      <section id="gallery" className="py-20 px-4">
-        <div className="container mx-auto max-w-7xl">
-          <div className="flex flex-wrap justify-center gap-4 mb-8">
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setSelectedCategory(cat)}
-                className={`px-6 py-3 rounded-full font-semibold ${
-                  selectedCategory === cat
-                    ? 'bg-yellow-400 text-black'
-                    : 'bg-gray-800 hover:bg-gray-700'
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
+            <textarea 
+              placeholder="A MESSAGE FOR US (OPTIONAL)"
+              className="w-full border border-gray-100 p-4 rounded-lg focus:border-[#d4a373] outline-none text-sm h-32 italic"
+              value={formData.message}
+              onChange={(e) => setFormData({...formData, message: e.target.value})}
+            />
 
-          <div className="text-center mb-8">
-            <button
-              onClick={downloadAll}
-              className="bg-green-600 text-white px-8 py-3 rounded-full font-bold hover:bg-green-700"
+            <button 
+              disabled={loading}
+              className="w-full bg-[#2d241e] text-white py-4 rounded-lg uppercase tracking-[0.3em] text-xs hover:bg-black transition-all shadow-xl active:scale-95"
             >
-              📥 Download All ({filteredPhotos.length})
+              {loading ? "Processing..." : "Submit Response"}
             </button>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <AnimatePresence>
-              {filteredPhotos.map((photo, i) => (
-                <motion.div
-                  key={photo.id}
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.8 }}
-                  className="relative group overflow-hidden rounded-xl cursor-pointer"
-                  onClick={() => {
-                    setCurrentIndex(i);
-                    setLightboxOpen(true);
-                  }}
-                >
-                  <img
-                    src={photo.url}
-                    alt={photo.title}
-                    className="w-full h-80 object-cover transition-transform duration-500 group-hover:scale-110"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 to-transparent opacity-0 group-hover:opacity-100 transition-opacity p-6 flex flex-col justify-end">
-                    <h3 className="text-xl font-bold text-yellow-400">
-                      {photo.title}
-                    </h3>
-                    <p className="text-sm text-gray-300 mb-2">{photo.category}</p>
-                    {photo.isPreloaded && (
-                      <span className="text-xs bg-yellow-400 text-black px-2 py-1 rounded-full inline-block w-fit mb-2">
-                        Official
-                      </span>
-                    )}
-                    <button
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        downloadPhoto(photo.url, `${photo.title}.jpg`);
-                      }}
-                      className="bg-yellow-400 text-black px-4 py-2 rounded-lg font-bold hover:bg-yellow-500"
-                    >
-                      Download
-                    </button>
-                  </div>
-                </motion.div>
-              ))}
-            </AnimatePresence>
-          </div>
-
-          {filteredPhotos.length === 0 && (
-            <p className="text-center text-gray-400 text-xl mt-10">
-              No photos in this category yet 📸
-            </p>
-          )}
+          </form>
         </div>
       </section>
 
-      <Lightbox
-        open={lightboxOpen}
-        close={() => setLightboxOpen(false)}
-        index={currentIndex}
-        slides={filteredPhotos.map((p) => ({ src: p.url }))}
-        plugins={[Download]}
-      />
-
-      {/* Footer */}
-      <footer className="bg-gray-900 py-8 text-center">
-        <p className="text-gray-400">© 2025 Our Wedding</p>
-        <p className="text-yellow-400 mt-2">Thank you for celebrating!</p>
+      {/* --- FOOTER --- */}
+      <footer className="py-12 text-center opacity-40 text-xs tracking-[0.3em] uppercase">
+        <p>© 2026 Nimesh & Dasunika • Forever Begins</p>
       </footer>
     </div>
   );
-}
+};
 
-export default App;
+export default WeddingInvitation;
