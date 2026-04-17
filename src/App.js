@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Countdown from 'react-countdown';
 import { motion, AnimatePresence } from 'framer-motion';
-import { MapPin, Calendar, Clock, Heart, ChevronDown } from 'lucide-react';
+import { MapPin, Calendar, Clock, Heart, ChevronDown, Volume2, VolumeX } from 'lucide-react';
 import { db } from './firebase';
 import { collection, addDoc } from 'firebase/firestore';
 import confetti from 'canvas-confetti';
@@ -105,11 +105,12 @@ const renderer = ({ days, hours, minutes, seconds, completed }) => {
 // ══════════════════════════════════════════
 // ── Envelope Screen ──
 // ══════════════════════════════════════════
-const EnvelopeReveal = ({ setRevealState }) => {
+const EnvelopeReveal = ({ setRevealState, onOpen }) => {
   const [isOpening, setIsOpening] = useState(false);
 
   const handleOpen = () => {
     setIsOpening(true);
+    if (onOpen) onOpen();
     setTimeout(() => setRevealState('details'), 2800);
   };
 
@@ -273,6 +274,27 @@ const WeddingInvitation = () => {
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [revealState, setRevealState] = useState('initial');
+  const [isPlaying, setIsPlaying] = useState(false);
+  const audioRef = useRef(null);
+
+  useEffect(() => {
+    audioRef.current = new Audio('/music.mp3');
+    audioRef.current.loop = true;
+    return () => {
+      if (audioRef.current) {
+        audioRef.current.pause();
+      }
+    };
+  }, []);
+
+  const togglePlay = () => {
+    if (isPlaying) {
+      audioRef.current.pause();
+    } else {
+      audioRef.current.play().catch(e => console.log("Play failed", e));
+    }
+    setIsPlaying(!isPlaying);
+  };
 
   const fireHeartRain = () => {
     const duration = 5 * 1000;
@@ -309,7 +331,18 @@ const WeddingInvitation = () => {
   return (
     <>
       <AnimatePresence>
-        {revealState !== 'details' && <EnvelopeReveal setRevealState={setRevealState} />}
+        {revealState !== 'details' && (
+          <EnvelopeReveal
+            setRevealState={setRevealState}
+            onOpen={() => {
+              if (audioRef.current) {
+                audioRef.current.play()
+                  .then(() => setIsPlaying(true))
+                  .catch(e => console.log("Audio play failed:", e));
+              }
+            }}
+          />
+        )}
       </AnimatePresence>
 
       {revealState === 'details' && (
@@ -317,9 +350,26 @@ const WeddingInvitation = () => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 1.8, delay: 0.3 }}
-          className="min-h-screen"
+          className="min-h-screen relative"
           style={{ background: 'linear-gradient(180deg, #0a0700 0%, #0f0b07 100%)' }}
         >
+          {/* Floating Music Toggle */}
+          <button
+            onClick={togglePlay}
+            className="fixed bottom-6 right-6 md:bottom-10 md:right-10 z-50 w-12 h-12 md:w-14 md:h-14 rounded-full flex items-center justify-center shadow-[0_0_20px_rgba(201,168,76,0.3)] hover:scale-110 transition-transform duration-300"
+            style={{
+              border: '1px solid rgba(201,168,76,0.4)',
+              background: 'linear-gradient(145deg, rgba(30, 21, 8, 0.9), rgba(20, 14, 5, 0.9))',
+              backdropFilter: 'blur(8px)'
+            }}
+          >
+            {isPlaying ? (
+              <Volume2 size={24} className="text-[#c9a84c]" />
+            ) : (
+              <VolumeX size={24} className="text-[#c9a84c] opacity-50" />
+            )}
+          </button>
+
           <FloatingParticles />
 
           {/* ── HERO ── */}
