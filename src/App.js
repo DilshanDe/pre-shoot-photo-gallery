@@ -314,7 +314,30 @@ const WeddingInvitation = () => {
     e.preventDefault();
     setLoading(true);
     try {
+      // 1. Save to Firebase (Existing)
       await addDoc(collection(db, "rsvp"), { ...formData, submittedAt: new Date() });
+
+      // 2. Save to Google Sheets / Excel
+      // NOTE: Replace the URL below with your actual Google Apps Script Web App URL
+      const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwpCsnLhv21thTexZ-0cCrjifiglT7_HrLEGgcBgJ3WSjToXXTvQZ3t0jKaSM4reexQ/exec";
+
+      if (GOOGLE_SCRIPT_URL && !GOOGLE_SCRIPT_URL.includes("YOUR_GOOGLE_SCRIPT_URL_HERE")) {
+        await fetch(GOOGLE_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            name: formData.name,
+            contact: formData.contact,
+            status: formData.status,
+            message: formData.message,
+            date: new Date().toLocaleString()
+          }),
+        }).catch(err => console.log("Google Sheets Error: ", err));
+      }
+
       if (formData.status === "Accept") {
         fireHeartRain();
         setSubmitted('accept');
@@ -323,6 +346,7 @@ const WeddingInvitation = () => {
       }
       setFormData({ name: '', contact: '', status: '', message: '' });
     } catch (error) {
+      console.error(error);
       alert("Oops! Something went wrong. Please try again.");
     }
     setLoading(false);
