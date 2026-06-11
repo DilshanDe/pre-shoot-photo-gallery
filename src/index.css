@@ -14,8 +14,8 @@
   --gold: #c9a84c;
   --gold-light: #e8c97a;
   --gold-dark: #8a6a20;
-  --off-white: #FCFAF7;
-  --off-white-dark: #F3EFE9;
+  --off-white: #F4EFE3;
+  --off-white-dark: #E6DCB8;
   --green-dark: #163220;
   --green-mid: #1e3e26;
   --green-light: #8da693;
@@ -88,6 +88,7 @@ body {
   animation: float-up linear infinite;
   pointer-events: none;
   z-index: 0;
+  will-change: transform, opacity;
 }
 
 .particle-petal {
@@ -97,6 +98,7 @@ body {
   animation: float-up linear infinite;
   pointer-events: none;
   z-index: 0;
+  will-change: transform, opacity;
 }
 
 .particle-leaf {
@@ -106,6 +108,7 @@ body {
   animation: float-up linear infinite;
   pointer-events: none;
   z-index: 0;
+  will-change: transform, opacity;
 }
 
 /* ── Ornament divider ── */
@@ -163,11 +166,13 @@ body {
 
 /* ── Countdown box ── */
 .countdown-box {
-  background: linear-gradient(145deg, rgba(141, 166, 147, 0.1), rgba(212, 146, 146, 0.05));
-  border: 1.5px solid rgba(141, 166, 147, 0.25);
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(8px);
+  border: 1.5px solid rgba(141, 166, 147, 0.35);
   border-radius: 16px;
   position: relative;
   overflow: hidden;
+  box-shadow: 0 8px 25px rgba(22, 50, 32, 0.04);
 }
 
 .countdown-box::after {
@@ -224,7 +229,10 @@ body {
   to { transform: rotate(360deg); }
 }
 
-.spin-slow { animation: slow-spin 60s linear infinite; }
+.spin-slow {
+  animation: slow-spin 60s linear infinite;
+  will-change: transform;
+}
 
 /* ── Fade-in keyframe ── */
 @keyframes fadeInUp {
@@ -259,6 +267,7 @@ body {
   z-index: 60;
   perspective: 500px;
   transform-style: preserve-3d;
+  will-change: transform;
 }
 
 @keyframes flap-left-wing {
@@ -273,12 +282,14 @@ body {
 
 .butterfly-wing-left {
   transform-origin: right center;
-  animation: flap-left-wing 0.15s infinite ease-in-out;
+  animation: flap-left-wing 0.22s infinite ease-in-out;
+  will-change: transform;
 }
 
 .butterfly-wing-right {
   transform-origin: left center;
-  animation: flap-right-wing 0.15s infinite ease-in-out;
+  animation: flap-right-wing 0.22s infinite ease-in-out;
+  will-change: transform;
 }
 
 /* ── 3D Gate helpers ── */
