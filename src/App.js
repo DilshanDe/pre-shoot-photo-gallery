@@ -93,7 +93,7 @@ const GoldDivider = ({ text }) => (
 );
 
 // ── Flying Butterfly Component ──
-const FlyingButterfly = ({ delay = 0, startX = '-10vw', startY = '30vh', pathX, pathY }) => {
+const FlyingButterfly = ({ delay = 0, startX = '-10vw', startY = '30vh', pathX, pathY, className = "" }) => {
   const defaultPathX = ['-10vw', '25vw', '55vw', '85vw', '110vw'];
   const defaultPathY = ['40vh', '20vh', '50vh', '30vh', '60vh'];
   const defaultRotate = [15, 45, -20, 30, -10, 15];
@@ -114,7 +114,7 @@ const FlyingButterfly = ({ delay = 0, startX = '-10vw', startY = '30vh', pathX, 
         ease: "easeInOut",
         delay: delay
       }}
-      className="butterfly-3d"
+      className={`butterfly-3d ${className}`}
       style={{ width: '45px', height: '45px' }}
     >
       <div className="relative w-full h-full flex items-center justify-center butterfly-container">
@@ -220,311 +220,7 @@ const FlyingButterfly = ({ delay = 0, startX = '-10vw', startY = '30vh', pathX, 
   );
 };
 
-// ── Gate Garden Transition ──
-const GateGardenTransition = ({ onComplete }) => {
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      onComplete();
-    }, 4500); // Transition out after 4.5s
-    return () => clearTimeout(timer);
-  }, [onComplete]);
 
-  return (
-    <motion.div
-      key="gate-transition"
-      exit={{ opacity: 0 }}
-      transition={{ duration: 1.2 }}
-      className="fixed inset-0 z-50 overflow-hidden flex flex-col items-center justify-center"
-      style={{ background: 'linear-gradient(180deg, #DFEBF6 0%, #FCFAF7 100%)' }}
-    >
-      {/* 1. Sky & Background Clouds */}
-      <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
-        {/* Soft, moving clouds in the background */}
-        <motion.div
-          animate={{ x: [-25, 25, -25], y: [0, 6, 0] }}
-          transition={{ repeat: Infinity, duration: 20, ease: "easeInOut" }}
-          className="absolute top-[10%] left-[5%] w-96 h-40 rounded-full realistic-cloud opacity-45"
-        />
-        <motion.div
-          animate={{ x: [35, -35, 35], y: [0, -8, 0] }}
-          transition={{ repeat: Infinity, duration: 24, ease: "easeInOut" }}
-          className="absolute top-[35%] right-[5%] w-80 h-32 rounded-full realistic-cloud opacity-40"
-        />
-        <motion.div
-          animate={{ x: [-20, 20, -20], y: [0, 5, 0] }}
-          transition={{ repeat: Infinity, duration: 18, ease: "easeInOut" }}
-          className="absolute bottom-[20%] left-[15%] w-[450px] h-48 rounded-full realistic-cloud opacity-35"
-        />
-        <motion.div
-          animate={{ x: [30, -30, 30], y: [0, -6, 0] }}
-          transition={{ repeat: Infinity, duration: 22, ease: "easeInOut" }}
-          className="absolute bottom-[10%] right-[10%] w-[380px] h-40 rounded-full realistic-cloud opacity-45"
-        />
-      </div>
-
-      {/* Butterflies Fluttering in Gate screen */}
-      <FlyingButterfly delay={1.8} startX="-10vw" startY="50vh" pathX={['-10vw', '25vw', '50vw', '80vw', '110vw']} pathY={['50vh', '30vh', '45vh', '25vh', '40vh']} />
-      <FlyingButterfly delay={2.5} startX="110vw" startY="70vh" pathX={['110vw', '80vw', '55vw', '25vw', '-10vw']} pathY={['70vh', '45vh', '60vh', '35vh', '50vh']} />
-      <FlyingButterfly delay={2.0} startX="-10vw" startY="20vh" pathX={['-10vw', '30vw', '60vw', '90vw', '110vw']} pathY={['20vh', '40vh', '15vh', '50vh', '30vh']} />
-      <FlyingButterfly delay={3.2} startX="110vw" startY="30vh" pathX={['110vw', '75vw', '40vw', '15vw', '-10vw']} pathY={['30vh', '60vh', '25vh', '45vh', '20vh']} />
-
-      {/* 2. 3D Gate Layout with Pillars */}
-      <div className="absolute inset-0 flex items-center justify-center z-20 pointer-events-none">
-        {/* Left Stone/Marble Pillar */}
-        <div className="hidden md:flex flex-col w-[30px] h-[82vh] mr-[-2px] relative z-30" style={{ transform: 'translateZ(10px)' }}>
-          {/* Cap */}
-          <div className="w-full h-[15px] pillar-cap rounded-t-sm" />
-          {/* Shaft */}
-          <div className="w-full flex-1 pillar-shaft" />
-          {/* Base */}
-          <div className="w-full h-[25px] pillar-base rounded-b-sm" />
-        </div>
-
-        {/* Gate Frame Container with 3D Perspective */}
-        <div className="relative w-[310px] md:w-[450px] h-[75vh] flex overflow-visible gate-container-3d">
-
-          {/* Left Gate Door */}
-          <motion.div
-            initial={{ rotateY: 0 }}
-            animate={{ rotateY: -105 }}
-            transition={{ delay: 1.4, duration: 2.3, ease: [0.25, 1, 0.5, 1] }}
-            className="w-1/2 h-full border-r border-[#c9a84c]/20 flex items-center justify-end pr-0"
-            style={{
-              transformOrigin: 'left center',
-              boxShadow: 'inset -5px 0 15px rgba(0,0,0,0.1)'
-            }}
-          >
-            {/* Detailed SVG Gate (Left Half) */}
-            <svg className="w-full h-full text-[#c9a84c]" viewBox="0 0 100 200" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <linearGradient id="iron-grad" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stopColor="#1e3324" />
-                  <stop offset="50%" stopColor="#112015" />
-                  <stop offset="100%" stopColor="#070c08" />
-                </linearGradient>
-                <linearGradient id="gold-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#faf0d8" />
-                  <stop offset="50%" stopColor="#c9a84c" />
-                  <stop offset="100%" stopColor="#7a5f1c" />
-                </linearGradient>
-              </defs>
-              {/* Outer Frame */}
-              <rect x="0" y="0" width="6" height="200" fill="url(#iron-grad)" />
-              <rect x="0" y="0" width="100" height="6" fill="url(#iron-grad)" />
-              <rect x="0" y="194" width="100" height="6" fill="url(#iron-grad)" />
-              <rect x="94" y="0" width="6" height="200" fill="url(#iron-grad)" />
-              <rect x="0" y="97" width="100" height="5" fill="url(#iron-grad)" />
-
-              {/* Vertical Bars */}
-              {[18, 30, 42, 54, 66, 78].map((x) => (
-                <g key={x}>
-                  <rect x={x} y="6" width="3" height="188" fill="url(#iron-grad)" />
-                  {/* Gold spear tips on top */}
-                  <path d={`M${x - 1.5},6 L${x + 1.5},-3 L${x + 4.5},6 Z`} fill="url(#gold-grad)" />
-                  <circle cx={x + 1.5} cy="2" r="1.2" fill="#faf0d8" />
-                </g>
-              ))}
-
-              {/* Ornate Gold Scrolls & Details */}
-              <path d="M6,40 Q35,15 64,40 Q35,65 6,40" stroke="url(#gold-grad)" strokeWidth="1.2" fill="none" />
-              <path d="M6,160 Q35,135 64,160 Q35,185 6,160" stroke="url(#gold-grad)" strokeWidth="1.2" fill="none" />
-
-              {/* Center Heart-like swirls */}
-              <path d="M6,97 C 25,60 50,60 50,97 C 50,134 25,134 6,97" stroke="url(#gold-grad)" strokeWidth="1.5" fill="none" />
-              <path d="M94,97 C 75,60 50,60 50,97 C 50,134 75,134 94,97" stroke="url(#gold-grad)" strokeWidth="1.5" fill="none" />
-
-              {/* Minor decorative scrolls */}
-              <path d="M18,30 C30,30 42,50 30,60" stroke="#c9a84c" strokeWidth="0.8" fill="none" />
-              <path d="M78,30 C66,30 54,50 66,60" stroke="#c9a84c" strokeWidth="0.8" fill="none" />
-              <path d="M18,170 C30,170 42,150 30,140" stroke="#c9a84c" strokeWidth="0.8" fill="none" />
-              <path d="M78,170 C66,170 54,150 66,140" stroke="#c9a84c" strokeWidth="0.8" fill="none" />
-
-              {/* Heavy Center Lock Box & Latch Handle */}
-              <rect x="86" y="86" width="14" height="22" rx="2" fill="url(#gold-grad)" stroke="#5c4410" strokeWidth="0.5" />
-              <circle cx="93" cy="97" r="2.2" fill="#111" />
-              {/* Handle rotates to unlock */}
-              <motion.g
-                initial={{ rotate: 0 }}
-                animate={{ rotate: -35 }}
-                transition={{ delay: 0.8, duration: 0.5, ease: "easeOut" }}
-                style={{ transformOrigin: '93px 97px' }}
-              >
-                <path d="M93,97 L85,103" stroke="url(#iron-grad)" strokeWidth="2.2" strokeLinecap="round" />
-                <circle cx="85" cy="103" r="1.5" fill="#faf0d8" />
-              </motion.g>
-            </svg>
-          </motion.div>
-
-          {/* Right Gate Door */}
-          <motion.div
-            initial={{ rotateY: 0 }}
-            animate={{ rotateY: 105 }}
-            transition={{ delay: 1.4, duration: 2.3, ease: [0.25, 1, 0.5, 1] }}
-            className="w-1/2 h-full border-l border-[#c9a84c]/20 flex items-center justify-start pl-0"
-            style={{
-              transformOrigin: 'right center',
-              boxShadow: 'inset 5px 0 15px rgba(0,0,0,0.1)'
-            }}
-          >
-            {/* Detailed SVG Gate (Right Half - Mirrored) */}
-            <svg className="w-full h-full text-[#c9a84c]" viewBox="0 0 100 200" xmlns="http://www.w3.org/2000/svg" style={{ transform: 'scaleX(-1)' }}>
-              <rect x="0" y="0" width="6" height="200" fill="url(#iron-grad)" />
-              <rect x="0" y="0" width="100" height="6" fill="url(#iron-grad)" />
-              <rect x="0" y="194" width="100" height="6" fill="url(#iron-grad)" />
-              <rect x="94" y="0" width="6" height="200" fill="url(#iron-grad)" />
-              <rect x="0" y="97" width="100" height="5" fill="url(#iron-grad)" />
-
-              {[18, 30, 42, 54, 66, 78].map((x) => (
-                <g key={x}>
-                  <rect x={x} y="6" width="3" height="188" fill="url(#iron-grad)" />
-                  <path d={`M${x - 1.5},6 L${x + 1.5},-3 L${x + 4.5},6 Z`} fill="url(#gold-grad)" />
-                  <circle cx={x + 1.5} cy="2" r="1.2" fill="#faf0d8" />
-                </g>
-              ))}
-
-              <path d="M6,40 Q35,15 64,40 Q35,65 6,40" stroke="url(#gold-grad)" strokeWidth="1.2" fill="none" />
-              <path d="M6,160 Q35,135 64,160 Q35,185 6,160" stroke="url(#gold-grad)" strokeWidth="1.2" fill="none" />
-
-              <path d="M6,97 C 25,60 50,60 50,97 C 50,134 25,134 6,97" stroke="url(#gold-grad)" strokeWidth="1.5" fill="none" />
-              <path d="M94,97 C 75,60 50,60 50,97 C 50,134 75,134 94,97" stroke="url(#gold-grad)" strokeWidth="1.5" fill="none" />
-
-              <path d="M18,30 C30,30 42,50 30,60" stroke="#c9a84c" strokeWidth="0.8" fill="none" />
-              <path d="M78,30 C66,30 54,50 66,60" stroke="#c9a84c" strokeWidth="0.8" fill="none" />
-              <path d="M18,170 C30,170 42,150 30,140" stroke="#c9a84c" strokeWidth="0.8" fill="none" />
-              <path d="M78,170 C66,170 54,150 66,140" stroke="#c9a84c" strokeWidth="0.8" fill="none" />
-
-              {/* Secondary Lock detail */}
-              <rect x="86" y="86" width="14" height="22" rx="2" fill="url(#gold-grad)" stroke="#5c4410" strokeWidth="0.5" />
-              <circle cx="93" cy="97" r="2.2" fill="#111" />
-              <motion.g
-                initial={{ rotate: 0 }}
-                animate={{ rotate: -35 }}
-                transition={{ delay: 0.8, duration: 0.5, ease: "easeOut" }}
-                style={{ transformOrigin: '93px 97px' }}
-              >
-                <path d="M93,97 L85,103" stroke="url(#iron-grad)" strokeWidth="2.2" strokeLinecap="round" />
-                <circle cx="85" cy="103" r="1.5" fill="#faf0d8" />
-              </motion.g>
-            </svg>
-          </motion.div>
-        </div>
-
-        {/* Right Stone/Marble Pillar */}
-        <div className="hidden md:flex flex-col w-[30px] h-[82vh] ml-[-2px] relative z-30" style={{ transform: 'translateZ(10px)' }}>
-          {/* Cap */}
-          <div className="w-full h-[15px] pillar-cap rounded-t-sm" />
-          {/* Shaft */}
-          <div className="w-full flex-1 pillar-shaft" />
-          {/* Base */}
-          <div className="w-full h-[25px] pillar-base rounded-b-sm" />
-        </div>
-      </div>
-
-      {/* 3. Walking Couple Silhouette */}
-      <motion.div
-        initial={{ scale: 0.6, opacity: 0, y: 30 }}
-        animate={{ scale: 1.05, opacity: 1, y: 0 }}
-        transition={{ delay: 1.8, duration: 2.2, ease: "easeOut" }}
-        className="absolute z-10 flex flex-col items-center justify-center text-center px-6"
-      >
-        <div className="relative w-44 h-60 md:w-52 md:h-68 mb-4">
-          <div className="absolute inset-0 bg-gradient-to-t from-rose-light to-transparent opacity-20 blur-xl rounded-full" />
-          <img
-            src="/couple_silhouette.png"
-            alt="Wedding Couple"
-            className="w-full h-full object-contain"
-          />
-        </div>
-
-        <motion.p
-          initial={{ opacity: 0, letterSpacing: '0.4em' }}
-          animate={{ opacity: 1, letterSpacing: '0.25em' }}
-          transition={{ delay: 2.4, duration: 1 }}
-          className="font-serif-custom text-xs uppercase text-[#8da693] opacity-80 mb-2"
-        >
-          Two Hearts · One Journey
-        </motion.p>
-
-        <motion.h2
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 2.7, duration: 1 }}
-          className="font-display text-4xl md:text-5xl text-rose mb-2"
-        >
-          Nimesh & Dasunika
-        </motion.h2>
-
-        <motion.div
-          initial={{ scaleX: 0 }}
-          animate={{ scaleX: 1 }}
-          transition={{ delay: 3.2, duration: 0.8 }}
-          className="h-[1px] w-20 bg-gradient-to-r from-transparent via-[#c9a84c] to-transparent my-1"
-        />
-      </motion.div>
-
-      {/* 4. Foreground Parting Clouds */}
-      {/* Left Foreground Cluster */}
-      <motion.div
-        initial={{ x: '0%', opacity: 1 }}
-        animate={{ x: '-110%', opacity: 0 }}
-        transition={{ delay: 1.3, duration: 2.3, ease: [0.25, 1, 0.5, 1] }}
-        className="absolute inset-y-0 left-0 w-[60%] z-45 pointer-events-none"
-      >
-        {/* Layer 1: Shadow Base */}
-        <div className="absolute top-[8%] left-[-15%] w-80 h-80 rounded-full realistic-cloud-shadow" />
-        <div className="absolute top-[28%] right-[5%] w-72 h-72 rounded-full realistic-cloud-shadow" />
-        <div className="absolute top-[48%] left-[-20%] w-96 h-96 rounded-full realistic-cloud-shadow" />
-        <div className="absolute bottom-[-15%] right-[-10%] w-80 h-80 rounded-full realistic-cloud-shadow" />
-
-        {/* Layer 2: Main Cloud Body */}
-        <div className="absolute top-[10%] left-[-10%] w-72 h-72 rounded-full realistic-cloud" />
-        <div className="absolute top-[30%] right-[-5%] w-64 h-64 rounded-full realistic-cloud" />
-        <div className="absolute top-[50%] left-[-15%] w-80 h-80 rounded-full realistic-cloud" />
-        <div className="absolute bottom-[-10%] right-[-5%] w-72 h-72 rounded-full realistic-cloud" />
-
-        {/* Layer 3: Sunlight Highlights */}
-        <div className="absolute top-[7%] left-[-5%] w-60 h-60 rounded-full realistic-cloud-highlight" />
-        <div className="absolute top-[27%] right-[2%] w-52 h-52 rounded-full realistic-cloud-highlight" />
-        <div className="absolute top-[46%] left-[-10%] w-64 h-64 rounded-full realistic-cloud-highlight" />
-        <div className="absolute bottom-[-13%] right-[2%] w-56 h-56 rounded-full realistic-cloud-highlight" />
-      </motion.div>
-
-      {/* Right Foreground Cluster */}
-      <motion.div
-        initial={{ x: '0%', opacity: 1 }}
-        animate={{ x: '110%', opacity: 0 }}
-        transition={{ delay: 1.3, duration: 2.3, ease: [0.25, 1, 0.5, 1] }}
-        className="absolute inset-y-0 right-0 w-[60%] z-45 pointer-events-none"
-      >
-        {/* Layer 1: Shadow Base */}
-        <div className="absolute top-[8%] right-[-15%] w-80 h-80 rounded-full realistic-cloud-shadow" />
-        <div className="absolute top-[28%] left-[5%] w-72 h-72 rounded-full realistic-cloud-shadow" />
-        <div className="absolute top-[48%] right-[-20%] w-96 h-96 rounded-full realistic-cloud-shadow" />
-        <div className="absolute bottom-[-15%] left-[-10%] w-80 h-80 rounded-full realistic-cloud-shadow" />
-
-        {/* Layer 2: Main Cloud Body */}
-        <div className="absolute top-[10%] right-[-10%] w-72 h-72 rounded-full realistic-cloud" />
-        <div className="absolute top-[30%] left-[-5%] w-64 h-64 rounded-full realistic-cloud" />
-        <div className="absolute top-[50%] right-[-15%] w-80 h-80 rounded-full realistic-cloud" />
-        <div className="absolute bottom-[-10%] left-[-5%] w-72 h-72 rounded-full realistic-cloud" />
-
-        {/* Layer 3: Sunlight Highlights */}
-        <div className="absolute top-[7%] right-[-5%] w-60 h-60 rounded-full realistic-cloud-highlight" />
-        <div className="absolute top-[27%] left-[2%] w-52 h-52 rounded-full realistic-cloud-highlight" />
-        <div className="absolute top-[46%] right-[-10%] w-64 h-64 rounded-full realistic-cloud-highlight" />
-        <div className="absolute bottom-[-13%] left-[2%] w-56 h-56 rounded-full realistic-cloud-highlight" />
-      </motion.div>
-
-      {/* SVG Turbulence Filter for Realistic Clouds */}
-      <svg style={{ position: 'absolute', width: 0, height: 0 }}>
-        <filter id="cloud-distortion">
-          <feTurbulence type="fractalNoise" baseFrequency="0.015" numOctaves="5" result="noise" />
-          <feDisplacementMap in="SourceGraphic" in2="noise" scale="90" xChannelSelector="R" yChannelSelector="G" />
-        </filter>
-      </svg>
-    </motion.div>
-  );
-};
 
 
 // ── Countdown Renderer ──
@@ -546,11 +242,11 @@ const renderer = ({ days, hours, minutes, seconds, completed }) => {
           className="text-center"
         >
           <div className="countdown-box w-16 h-16 md:w-24 md:h-24 flex flex-col items-center justify-center px-2">
-            <span className="font-serif-custom text-2xl md:text-4xl font-light gold-text leading-none">
+            <span className="font-serif-custom text-2xl md:text-4xl font-semibold gold-text leading-none">
               {String(item.value).padStart(2, '0')}
             </span>
           </div>
-          <p className="font-sans-custom text-[8px] md:text-[10px] uppercase tracking-[0.25em] mt-2 text-[#c9a84c] opacity-50">
+          <p className="font-sans-custom text-[8px] md:text-[10px] uppercase tracking-[0.25em] mt-2 text-green-dark font-semibold opacity-85">
             {item.label}
           </p>
         </motion.div>
@@ -568,7 +264,7 @@ const EnvelopeReveal = ({ setRevealState, onOpen }) => {
   const handleOpen = () => {
     setIsOpening(true);
     if (onOpen) onOpen();
-    setTimeout(() => setRevealState('gate-reveal'), 2800);
+    setTimeout(() => setRevealState('details'), 2800);
   };
 
   return (
@@ -593,7 +289,7 @@ const EnvelopeReveal = ({ setRevealState, onOpen }) => {
         className="mb-12 text-center z-10"
       >
         <p className="font-serif-custom text-[#c9a84c] opacity-60 text-xs tracking-[0.4em] uppercase mb-2">You are cordially invited to</p>
-        <h1 className="font-display text-5xl md:text-7xl shimmer-text">Nimesh & Dasunika</h1>
+        <h1 className="font-display text-4xl sm:text-5xl md:text-7xl shimmer-text">Nimesh & Dasunika</h1>
       </motion.div>
 
       {/* Envelope */}
@@ -818,11 +514,7 @@ const WeddingInvitation = () => {
           />
         )}
 
-        {revealState === 'gate-reveal' && (
-          <GateGardenTransition
-            onComplete={() => setRevealState('details')}
-          />
-        )}
+
       </AnimatePresence>
 
       {revealState === 'details' && (
@@ -831,7 +523,7 @@ const WeddingInvitation = () => {
           animate={{ opacity: 1 }}
           transition={{ duration: 1.8, delay: 0.3 }}
           className="min-h-screen relative"
-          style={{ background: 'linear-gradient(180deg, #FCFAF7 0%, #F3EFE9 100%)' }}
+          style={{ background: 'linear-gradient(180deg, var(--off-white) 0%, var(--off-white-dark) 100%)' }}
         >
           {/* Floating Music Toggle */}
           <button
@@ -855,8 +547,9 @@ const WeddingInvitation = () => {
           <FlyingButterfly delay={1} startX="-10vw" startY="40vh" pathX={['-10vw', '25vw', '55vw', '85vw', '110vw']} pathY={['40vh', '25vh', '50vh', '30vh', '45vh']} />
           <FlyingButterfly delay={7} startX="110vw" startY="70vh" pathX={['110vw', '80vw', '55vw', '20vw', '-10vw']} pathY={['70vh', '40vh', '65vh', '35vh', '50vh']} />
           <FlyingButterfly delay={4} startX="-10vw" startY="60vh" pathX={['-10vw', '30vw', '65vw', '95vw', '110vw']} pathY={['60vh', '45vh', '75vh', '50vh', '35vh']} />
-          <FlyingButterfly delay={10} startX="110vw" startY="20vh" pathX={['110vw', '85vw', '55vw', '25vw', '-10vw']} pathY={['20vh', '45vh', '15vh', '50vh', '30vh']} />
-          <FlyingButterfly delay={13} startX="-10vw" startY="15vh" pathX={['-10vw', '35vw', '60vw', '85vw', '110vw']} pathY={['15vh', '35vh', '55vh', '20vh', '40vh']} />
+          <FlyingButterfly className="hidden md:block" delay={10} startX="110vw" startY="20vh" pathX={['110vw', '85vw', '55vw', '25vw', '-10vw']} pathY={['20vh', '45vh', '15vh', '50vh', '30vh']} />
+          <FlyingButterfly className="hidden md:block" delay={13} startX="-10vw" startY="15vh" pathX={['-10vw', '35vw', '60vw', '85vw', '110vw']} pathY={['15vh', '35vh', '55vh', '20vh', '40vh']} />
+          <FlyingButterfly className="hidden md:block" delay={16} startX="110vw" startY="50vh" pathX={['110vw', '75vw', '45vw', '15vw', '-10vw']} pathY={['50vh', '60vh', '35vh', '55vh', '40vh']} />
 
           {/* ── HERO ── */}
           <section className="relative min-h-screen flex flex-col items-center justify-center text-center px-6 overflow-hidden">
@@ -876,7 +569,7 @@ const WeddingInvitation = () => {
                 initial={{ opacity: 0, letterSpacing: '0.5em' }}
                 animate={{ opacity: 1, letterSpacing: '0.4em' }}
                 transition={{ delay: 0.8, duration: 1 }}
-                className="font-sans-custom text-[10px] md:text-xs uppercase tracking-[0.4em] text-green-dark opacity-65 mb-6"
+                className="font-sans-custom text-[10px] md:text-xs uppercase tracking-[0.4em] text-green-dark font-semibold opacity-90 mb-6"
               >
                 You are cordially invited
               </motion.p>
@@ -927,7 +620,7 @@ const WeddingInvitation = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 1.4, duration: 1 }}
-                className="font-display text-6xl md:text-9xl shimmer-text leading-none mb-3"
+                className="font-display text-4xl sm:text-5xl md:text-8xl lg:text-9xl shimmer-text leading-none mb-3"
               >
                 Nimesh & Dasunika
               </motion.h1>
@@ -942,7 +635,7 @@ const WeddingInvitation = () => {
               >
                 Thursday, September 10, 2026
               </motion.p>
-              <p className="font-sans-custom text-[10px] tracking-[0.3em] uppercase text-green-dark opacity-45 mt-2">
+              <p className="font-sans-custom text-[10px] tracking-[0.3em] uppercase text-green-dark font-semibold opacity-85 mt-2">
                 Celebrating our love story
               </p>
 
@@ -972,7 +665,7 @@ const WeddingInvitation = () => {
               className="relative z-10 max-w-5xl mx-auto"
             >
               <div className="text-center mb-16">
-                <p className="font-sans-custom text-[10px] uppercase tracking-[0.4em] text-green-dark opacity-65 mb-3">
+                <p className="font-sans-custom text-[10px] uppercase tracking-[0.4em] text-green-dark font-semibold opacity-90 mb-3">
                   Together in love
                 </p>
                 <h2 className="font-serif-custom text-4xl md:text-5xl font-light gold-text mb-3">
@@ -993,11 +686,11 @@ const WeddingInvitation = () => {
                   <p className="font-sans-custom text-[8px] uppercase tracking-[0.35em] text-rose font-medium mb-4">
                     Beloved Son of
                   </p>
-                  <p className="font-sans-custom text-[11px] uppercase tracking-[0.2em] text-green-dark opacity-75 mb-6">
+                  <p className="font-sans-custom text-[11px] uppercase tracking-[0.2em] text-green-dark font-medium opacity-90 mb-6">
                     Mr. and Mrs. Wijesundara
                   </p>
                   <div className="h-px w-16 mx-auto mb-6" style={{ background: 'linear-gradient(90deg, transparent, var(--rose), transparent)' }} />
-                  <h3 className="font-display text-6xl shimmer-text leading-tight">
+                  <h3 className="font-display text-5xl md:text-6xl shimmer-text leading-tight">
                     Nimesh
                   </h3>
                 </motion.div>
@@ -1028,11 +721,11 @@ const WeddingInvitation = () => {
                   <p className="font-sans-custom text-[8px] uppercase tracking-[0.35em] text-rose font-medium mb-4">
                     Beloved Daughter of
                   </p>
-                  <p className="font-sans-custom text-[11px] uppercase tracking-[0.2em] text-green-dark opacity-75 mb-6">
+                  <p className="font-sans-custom text-[11px] uppercase tracking-[0.2em] text-green-dark font-medium opacity-90 mb-6">
                     Mr. and Mrs. Dissanayaka
                   </p>
                   <div className="h-px w-16 mx-auto mb-6" style={{ background: 'linear-gradient(90deg, transparent, var(--rose), transparent)' }} />
-                  <h3 className="font-display text-6xl shimmer-text leading-tight">
+                  <h3 className="font-display text-5xl md:text-6xl shimmer-text leading-tight">
                     Dasunika
                   </h3>
                 </motion.div>
@@ -1057,7 +750,7 @@ const WeddingInvitation = () => {
               transition={{ duration: 0.8 }}
               className="relative z-10"
             >
-              <p className="font-sans-custom text-[10px] uppercase tracking-[0.4em] text-green-dark opacity-65 mb-6">
+              <p className="font-sans-custom text-[10px] uppercase tracking-[0.4em] text-green-dark font-semibold opacity-90 mb-6">
                 Counting down to the big day
               </p>
               <Countdown date={new Date("2026-09-10T10:00:00")} renderer={renderer} />
@@ -1072,7 +765,7 @@ const WeddingInvitation = () => {
               viewport={{ once: true }}
               transition={{ duration: 0.9 }}
             >
-              <p className="font-sans-custom text-[10px] uppercase tracking-[0.4em] text-green-dark opacity-65 mb-3">
+              <p className="font-sans-custom text-[10px] uppercase tracking-[0.4em] text-green-dark font-semibold opacity-90 mb-3">
                 Join us for
               </p>
               <h2 className="font-serif-custom text-4xl md:text-5xl font-light gold-text mb-3">
@@ -1083,8 +776,8 @@ const WeddingInvitation = () => {
               <div className="grid md:grid-cols-3 gap-8 mt-12 mb-14">
                 {[
                   { Icon: Calendar, label: 'Date', value: 'September 10, 2026' },
-                  { Icon: Clock, label: 'Time', value: '10:00 AM Onwards' },
-                  { Icon: MapPin, label: 'Location', value: 'Bandarawela' },
+                  { Icon: Clock, label: 'Time', value: '08:00 AM Onwards' },
+                  { Icon: MapPin, label: 'Location', value: 'Ella' },
                 ].map(({ Icon, label, value }, i) => (
                   <motion.div
                     key={i}
@@ -1098,10 +791,10 @@ const WeddingInvitation = () => {
                       style={{ background: 'rgba(212,146,146,0.1)', border: '1px solid rgba(212,146,146,0.2)' }}>
                       <Icon size={20} className="text-rose group-hover:scale-110 transition-transform" />
                     </div>
-                    <p className="font-sans-custom text-[9px] uppercase tracking-[0.35em] text-green-dark opacity-55 mb-3">
+                    <p className="font-sans-custom text-[9px] uppercase tracking-[0.35em] text-green-dark font-semibold opacity-85 mb-3">
                       {label}
                     </p>
-                    <p className="font-serif-custom text-xl text-green-dark font-light">
+                    <p className="font-serif-custom text-xl text-green-dark font-medium">
                       {value}
                     </p>
                   </motion.div>
@@ -1140,7 +833,7 @@ const WeddingInvitation = () => {
               className="relative z-10 max-w-6xl mx-auto"
             >
               <div className="text-center mb-16">
-                <p className="font-sans-custom text-[10px] uppercase tracking-[0.4em] text-green-dark opacity-65 mb-3">
+                <p className="font-sans-custom text-[10px] uppercase tracking-[0.4em] text-green-dark font-semibold opacity-90 mb-3">
                   The Venue
                 </p>
                 <h2 className="font-serif-custom text-4xl md:text-5xl font-light gold-text mb-3">
@@ -1162,17 +855,17 @@ const WeddingInvitation = () => {
                     <p className="font-sans-custom text-[9px] uppercase tracking-[0.35em] text-rose font-medium mb-3">
                       The Venue
                     </p>
-                    <h3 className="font-display text-5xl md:text-6xl shimmer-text leading-tight mb-4">
+                    <h3 className="font-display text-4xl sm:text-5xl md:text-6xl shimmer-text leading-tight mb-4">
                       The Tea Tree Resort
                     </h3>
                     <div className="flex items-start gap-3 mb-4">
                       <MapPin size={16} className="text-green-dark mt-1 flex-shrink-0" />
                       <div>
-                        <p className="font-serif-custom text-xl text-green-dark font-light italic">Bandarawela,</p>
-                        <p className="font-serif-custom text-xl text-green-dark font-light italic">Sri Lanka.</p>
+                        <p className="font-serif-custom text-xl text-green-dark font-medium italic">Ella,</p>
+                        <p className="font-serif-custom text-xl text-green-dark font-medium italic">Sri Lanka.</p>
                       </div>
                     </div>
-                    <p className="font-serif-custom text-sm italic text-green-dark opacity-60 leading-relaxed mb-8">
+                    <p className="font-serif-custom text-sm italic text-green-dark opacity-85 leading-relaxed mb-8">
                       We can't wait to celebrate together in a day filled with love, joy, and unforgettable memories.
                     </p>
                   </div>
@@ -1245,7 +938,7 @@ const WeddingInvitation = () => {
                   RSVP
                 </h2>
                 <GoldDivider />
-                <p className="font-serif-custom text-sm italic text-green-dark opacity-65 mt-2">
+                <p className="font-serif-custom text-sm italic text-green-dark opacity-85 mt-2">
                   Kindly respond by August 30, 2026
                 </p>
               </div>
@@ -1336,8 +1029,8 @@ const WeddingInvitation = () => {
           {/* ── FOOTER ── */}
           <footer className="py-12 text-center relative"
             style={{ borderTop: '1.5px solid rgba(141, 166, 147, 0.2)' }}>
-            <p className="font-display text-3xl gold-text mb-2">Nimesh & Dasunika</p>
-            <p className="font-sans-custom text-[9px] tracking-[0.4em] uppercase text-[#c9a84c] opacity-30">
+            <p className="font-display text-2xl sm:text-3xl gold-text mb-2">Nimesh & Dasunika</p>
+            <p className="font-sans-custom text-[9px] tracking-[0.4em] uppercase text-[#c9a84c] opacity-60">
               © 2026 · Forever Begins
             </p>
           </footer>
