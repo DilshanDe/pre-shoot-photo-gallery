@@ -14,11 +14,16 @@
   --gold: #c9a84c;
   --gold-light: #e8c97a;
   --gold-dark: #8a6a20;
-  --cream: #f7f0e8;
-  --dark: #0f0b07;
-  --dark-mid: #1a1309;
-  --dark-card: #211a0e;
-  --text-muted: rgba(201, 168, 76, 0.5);
+  --off-white: #FCFAF7;
+  --off-white-dark: #F3EFE9;
+  --green-dark: #163220;
+  --green-mid: #1e3e26;
+  --green-light: #8da693;
+  --rose: #d49292;
+  --rose-light: #f2d2d2;
+  --rose-dark: #a35858;
+  --text-dark: #163220;
+  --text-muted: rgba(22, 50, 32, 0.6);
 }
 
 html {
@@ -27,18 +32,18 @@ html {
 
 body {
   font-family: 'Montserrat', sans-serif;
-  background: var(--dark);
-  color: var(--cream);
+  background: var(--off-white);
+  color: var(--text-dark);
   overflow-x: hidden;
 }
 
 /* ── Scrollbar ── */
-::-webkit-scrollbar { width: 4px; }
-::-webkit-scrollbar-track { background: var(--dark); }
-::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 999px; }
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--off-white); }
+::-webkit-scrollbar-thumb { background: var(--green-light); border-radius: 999px; }
 
 /* ── Selection ── */
-::selection { background: var(--gold); color: var(--dark); }
+::selection { background: var(--rose-light); color: var(--text-dark); }
 
 /* ── Custom Font Classes ── */
 .font-display { font-family: 'Great Vibes', cursive; }
@@ -70,18 +75,34 @@ body {
 
 /* ── Floating particles ── */
 @keyframes float-up {
-  0% { transform: translateY(0) rotate(0deg); opacity: 0; }
-  10% { opacity: 0.6; }
-  90% { opacity: 0.3; }
-  100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+  0% { transform: translateY(0) rotate(0deg) scale(0.8); opacity: 0; }
+  10% { opacity: 0.8; }
+  90% { opacity: 0.6; }
+  100% { transform: translateY(-100vh) rotate(360deg) scale(1.1); opacity: 0; }
 }
 
-.particle {
+.particle-sparkle {
   position: fixed;
-  width: 6px;
-  height: 6px;
   border-radius: 50%;
   background: radial-gradient(circle, #f0d583, #c9a84c);
+  animation: float-up linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.particle-petal {
+  position: fixed;
+  background: var(--rose);
+  border-radius: 120px 0 120px 0;
+  animation: float-up linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.particle-leaf {
+  position: fixed;
+  background: var(--green-light);
+  border-radius: 80px 0 80px 0;
   animation: float-up linear infinite;
   pointer-events: none;
   z-index: 0;
@@ -104,12 +125,19 @@ body {
   max-width: 120px;
 }
 
-/* ── Glass card ── */
+/* ── Premium Cotton Card ── */
 .glass-card {
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(255, 255, 255, 0.85);
   backdrop-filter: blur(20px);
-  border: 1px solid rgba(201, 168, 76, 0.2);
+  border: 1.5px solid rgba(141, 166, 147, 0.25);
   border-radius: 24px;
+  box-shadow: 0 15px 40px rgba(22, 50, 32, 0.04), inset 0 1px 0 rgba(255,255,255,0.6);
+  transition: all 0.4s ease;
+}
+
+.glass-card:hover {
+  border-color: var(--rose-light);
+  box-shadow: 0 20px 50px rgba(212, 146, 146, 0.08), inset 0 1px 0 rgba(255,255,255,0.8);
 }
 
 /* ── Glow button ── */
@@ -135,8 +163,8 @@ body {
 
 /* ── Countdown box ── */
 .countdown-box {
-  background: linear-gradient(145deg, rgba(201, 168, 76, 0.08), rgba(201, 168, 76, 0.02));
-  border: 1px solid rgba(201, 168, 76, 0.25);
+  background: linear-gradient(145deg, rgba(141, 166, 147, 0.1), rgba(212, 146, 146, 0.05));
+  border: 1.5px solid rgba(141, 166, 147, 0.25);
   border-radius: 16px;
   position: relative;
   overflow: hidden;
@@ -146,8 +174,8 @@ body {
   content: '';
   position: absolute;
   top: 0; left: 0; right: 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, var(--rose-light), transparent);
 }
 
 /* ── Canvas confetti override ── */
@@ -155,10 +183,10 @@ body {
 
 /* ── Input styles ── */
 .modern-input {
-  background: rgba(255,255,255,0.03);
-  border: 1px solid rgba(201, 168, 76, 0.2);
+  background: #ffffff;
+  border: 1px solid rgba(141, 166, 147, 0.35);
   border-radius: 12px;
-  color: var(--cream);
+  color: var(--text-dark);
   padding: 14px 20px;
   width: 100%;
   transition: all 0.3s ease;
@@ -169,25 +197,25 @@ body {
 }
 
 .modern-input::placeholder {
-  color: rgba(247, 240, 232, 0.3);
+  color: rgba(22, 50, 32, 0.4);
   letter-spacing: 0.15em;
 }
 
 .modern-input:focus {
   outline: none;
-  border-color: var(--gold);
-  background: rgba(201, 168, 76, 0.05);
-  box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.08), 0 0 20px rgba(201, 168, 76, 0.1);
+  border-color: var(--rose);
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(212, 146, 146, 0.15), 0 0 20px rgba(212, 146, 146, 0.08);
 }
 
 /* ── Envelope screen ── */
 .envelope-bg {
-  background: radial-gradient(ellipse at 30% 40%, #1e1508 0%, #0a0700 60%, #000 100%);
+  background: radial-gradient(ellipse at 35% 35%, #2a1b0c 0%, #160e06 75%, #0a0602 100%);
 }
 
 /* ── Section backgrounds ── */
 .section-dark {
-  background: linear-gradient(180deg, var(--dark) 0%, var(--dark-mid) 100%);
+  background: linear-gradient(180deg, var(--off-white) 0%, var(--off-white-dark) 100%);
 }
 
 /* ── Mandala watermark ── */
@@ -212,3 +240,89 @@ body {
 @media (max-width: 640px) {
   .countdown-box { padding: 12px 10px; }
 }
+
+/* ── Gate Garden Transition Swaying animation ── */
+@keyframes sway {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(3deg); }
+}
+
+.swaying-flower {
+  animation: sway 6s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+/* ── 3D Butterfly wing flapping animations ── */
+.butterfly-3d {
+  position: fixed;
+  pointer-events: none;
+  z-index: 60;
+  perspective: 500px;
+  transform-style: preserve-3d;
+}
+
+@keyframes flap-left-wing {
+  0%, 100% { transform: rotateY(0deg); }
+  50% { transform: rotateY(-75deg); }
+}
+
+@keyframes flap-right-wing {
+  0%, 100% { transform: rotateY(0deg); }
+  50% { transform: rotateY(75deg); }
+}
+
+.butterfly-wing-left {
+  transform-origin: right center;
+  animation: flap-left-wing 0.15s infinite ease-in-out;
+}
+
+.butterfly-wing-right {
+  transform-origin: left center;
+  animation: flap-right-wing 0.15s infinite ease-in-out;
+}
+
+/* ── 3D Gate helpers ── */
+.gate-container-3d {
+  perspective: 1500px;
+  transform-style: preserve-3d;
+}
+
+/* Elegant Marble Column / Pillar Styles */
+.pillar-base {
+  background: linear-gradient(180deg, #E5E0D8 0%, #D1C9BE 100%);
+  border: 1px solid rgba(201, 168, 76, 0.4);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1), inset 1px 1px 0 rgba(255,255,255,0.7);
+}
+
+.pillar-shaft {
+  background: linear-gradient(90deg, #FCFAF7 0%, #E5E0D8 50%, #D1C9BE 100%);
+  border-left: 1px solid rgba(201, 168, 76, 0.25);
+  border-right: 1px solid rgba(201, 168, 76, 0.25);
+  box-shadow: inset 10px 0 20px rgba(0,0,0,0.03), inset -10px 0 20px rgba(0,0,0,0.05);
+}
+
+.pillar-cap {
+  background: linear-gradient(135deg, #faf0d8 0%, #c9a84c 50%, #7a5f1c 100%);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+/* ── Realistic Volumetric Clouds ── */
+.realistic-cloud {
+  background: radial-gradient(circle at 50% 50%, #ffffff 0%, rgba(255, 255, 255, 0.98) 60%, rgba(240, 244, 250, 0.9) 100%);
+  filter: url(#cloud-distortion) blur(8px);
+  box-shadow: inset -15px -15px 40px rgba(210, 222, 238, 0.35), 0 10px 30px rgba(160, 180, 200, 0.1);
+}
+
+.realistic-cloud-shadow {
+  background: radial-gradient(circle at 50% 50%, #c2d1e6 0%, rgba(190, 210, 230, 0.85) 60%, rgba(170, 190, 220, 0) 100%);
+  filter: url(#cloud-distortion) blur(16px);
+  opacity: 0.55;
+}
+
+.realistic-cloud-highlight {
+  background: radial-gradient(circle at 35% 35%, #ffffff 0%, rgba(255, 255, 255, 0.95) 40%, rgba(255, 250, 240, 0.75) 100%);
+  filter: url(#cloud-distortion) blur(6px);
+  opacity: 0.9;
+}
+
+

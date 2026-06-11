@@ -17,6 +17,20 @@ module.exports = {
           card: '#211a0e',
         },
         cream: '#f7f0e8',
+        offwhite: {
+          DEFAULT: '#FAF8F5',
+          dark: '#F3EFE9',
+        },
+        green: {
+          light: '#8da693',
+          DEFAULT: '#1e3e26',
+          dark: '#132e1a',
+        },
+        rose: {
+          light: '#f2d2d2',
+          DEFAULT: '#d49292',
+          dark: '#a35858',
+        },
       },
       fontFamily: {
         display: ['"Great Vibes"', 'cursive'],
