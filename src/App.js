@@ -274,6 +274,80 @@ const EnvelopeReveal = ({ setRevealState, onOpen }) => {
       transition={{ duration: 1.2, ease: "easeInOut" }}
       className="fixed inset-0 z-50 envelope-bg flex flex-col items-center justify-center overflow-hidden"
     >
+      {/* Hidden global SVG for definitions */}
+      <svg style={{ position: 'absolute', width: 0, height: 0, overflow: 'hidden' }}>
+        <defs>
+          {/* Multi-stop gold gradient for metallic foil sheen reflection */}
+          <linearGradient id="gold-foil-stroke" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#d8b051" />
+            <stop offset="15%" stopColor="#fef0cd" />
+            <stop offset="30%" stopColor="#c0973e" />
+            <stop offset="45%" stopColor="#ffd978" />
+            <stop offset="60%" stopColor="#8a6521" />
+            <stop offset="75%" stopColor="#ffd978" />
+            <stop offset="90%" stopColor="#b28935" />
+            <stop offset="100%" stopColor="#fef0cd" />
+          </linearGradient>
+
+          {/* Hot-foil Emboss/Deboss filter for 3D paper indentation look */}
+          <filter id="gold-foil-emboss" x="-10%" y="-10%" width="120%" height="120%">
+            <feOffset dx="-0.4" dy="-0.4" in="SourceAlpha" result="offset-light"/>
+            <feGaussianBlur stdDeviation="0.3" in="offset-light" result="blur-light"/>
+            <feFlood floodColor="#ffffff" floodOpacity="0.8" result="flood-light"/>
+            <feComposite operator="in" in="flood-light" in2="blur-light" result="light-highlight"/>
+
+            <feOffset dx="0.4" dy="0.4" in="SourceAlpha" result="offset-dark"/>
+            <feGaussianBlur stdDeviation="0.3" in="offset-dark" result="blur-dark"/>
+            <feFlood floodColor="#1e1302" floodOpacity="0.95" result="flood-dark"/>
+            <feComposite operator="in" in="flood-dark" in2="blur-dark" result="dark-shadow"/>
+
+            <feMerge>
+              <feMergeNode in="dark-shadow"/>
+              <feMergeNode in="light-highlight"/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+          </filter>
+
+          <g id="floral-rose">
+            <path d="M0,0 C1.5,-1 3,0 3.5,1.5 C3.8,3 2.5,4.5 1,4.5 C-1,4.5 -2.5,3 -2.2,1 C-1.8,-1.5 1,-3 3,-3 C5.5,-3 7.5,-0.5 7.2,2.5 C6.8,5.8 3.5,8 -0.2,7.5 C-4.2,7 -7,3.5 -6.2,-1 C-5.2,-6 -1,-9.5 4,-8.8 C9.5,-8 13.5,-3 12.8,2.8 C12,9 -1,13.8 -7,12 C-13,10 -17.5,3.5 -16,-3 C-14,-10.5 -7,-16 1,-16.5 C9.5,-17 17.5,-10 18, -1 C18.5,8 11.5,16.5 2,17.5 C-7.5,18.5 -16.5,11 -18,2 C-19,-6.5 -12,-15.5 -3.5,-17.8 C5,-20 15,-14 18,-6.5" 
+                  fill="none" stroke="url(#gold-foil-stroke)" strokeWidth="1.2" strokeLinecap="round" />
+            <path d="M-10,-15 C-4,-23 10,-24 17,-17 C24,-10 25,4 20,12 C15,20 2,24 -8,20 C-18,16 -23,4 -19,-6" 
+                  fill="none" stroke="url(#gold-foil-stroke)" strokeWidth="1" strokeLinecap="round" />
+            <path d="M-22,-3 C-25,-12 -17,-22 -7,-24 C3,-26 15,-20 20,-12 M23,-1 C26,8 20,19 10,23 C0,27 -12,24 -19,17" 
+                  fill="none" stroke="url(#gold-foil-stroke)" strokeWidth="0.8" strokeLinecap="round" opacity="0.85" />
+            {/* Fine calligraphic leaf/petal line shading for realistic sketch feel */}
+            <path d="M -5,-10 Q -2,-13 2,-11 M 5,-8 Q 8,-9 10,-6 M 8,1 Q 10,4 8,8 M -2,8 Q -5,9 -8,6 M -10,0 Q -12,-3 -10,-6" fill="none" stroke="url(#gold-foil-stroke)" strokeWidth="0.5" strokeLinecap="round" opacity="0.75" />
+            <path d="M -12,8 Q -7,14 0,13 M 5,12 Q 10,10 12,5 M 12,-3 Q 14,-7 11,-11" fill="none" stroke="url(#gold-foil-stroke)" strokeWidth="0.5" strokeLinecap="round" opacity="0.75" />
+          </g>
+
+          <g id="floral-leaf">
+            <path d="M0,0 C5,-8 15,-10 22,-6 C18,3 8,6 0,0 Z" fill="none" stroke="url(#gold-foil-stroke)" strokeWidth="1.2" strokeLinecap="round" />
+            <path d="M3,-1.5 Q11,-4 19,-5" fill="none" stroke="url(#gold-foil-stroke)" strokeWidth="0.6" opacity="0.7" />
+            <path d="M7,-3 Q9,-6 11,-7" fill="none" stroke="url(#gold-foil-stroke)" strokeWidth="0.5" opacity="0.6" />
+            <path d="M12,-4 Q14,-6 16,-7" fill="none" stroke="url(#gold-foil-stroke)" strokeWidth="0.5" opacity="0.6" />
+            <path d="M6,-1.5 Q8,0 10,1" fill="none" stroke="url(#gold-foil-stroke)" strokeWidth="0.5" opacity="0.6" />
+            <path d="M11,-2 Q13,-1 15,0" fill="none" stroke="url(#gold-foil-stroke)" strokeWidth="0.5" opacity="0.6" />
+          </g>
+
+          <g id="floral-sprig">
+            <path d="M0,35 Q5,15 20,0" fill="none" stroke="url(#gold-foil-stroke)" strokeWidth="1.2" strokeLinecap="round" />
+            <use href="#floral-leaf" x="20" y="0" transform="rotate(-10) scale(0.9)" />
+            <use href="#floral-leaf" x="12" y="10" transform="rotate(-50) scale(0.75)" />
+            <use href="#floral-leaf" x="7" y="20" transform="rotate(-75) scale(0.65)" />
+            <use href="#floral-leaf" x="16" y="5" transform="rotate(40) scale(0.7) scaleY(-1)" />
+            <use href="#floral-leaf" x="9" y="15" transform="rotate(20) scale(0.6) scaleY(-1)" />
+          </g>
+
+          <g id="floral-bud">
+            <path d="M0,10 Q2,-2 8,0 Q10,12 0,10 Z" fill="none" stroke="url(#gold-foil-stroke)" strokeWidth="1" strokeLinecap="round" />
+            <path d="M2,10 Q5,0 10,3 Q10,12 2,10 Z" fill="none" stroke="url(#gold-foil-stroke)" strokeWidth="0.8" strokeLinecap="round" />
+            <path d="M-1,10 Q-3,5 2,2" fill="none" stroke="url(#gold-foil-stroke)" strokeWidth="0.8" strokeLinecap="round" />
+            <path d="M0,10 Q4,12 8,10 L4,16 Z" fill="none" stroke="url(#gold-foil-stroke)" strokeWidth="1" strokeLinecap="round" />
+            <path d="M4,16 Q5,24 10,28" fill="none" stroke="url(#gold-foil-stroke)" strokeWidth="1" strokeLinecap="round" />
+          </g>
+        </defs>
+      </svg>
+
       <FloatingParticles />
 
       {/* Background Mandala */}
@@ -309,13 +383,86 @@ const EnvelopeReveal = ({ setRevealState, onOpen }) => {
 
         {/* Side flaps */}
         <div className="absolute inset-0 z-20 pointer-events-none"
-          style={{ clipPath: "polygon(0 0, 50% 50%, 0 100%)", background: 'linear-gradient(135deg, #2b1f0e, #4a381b)' }} />
+          style={{ clipPath: "polygon(0 0, 50% 50%, 0 100%)", background: 'linear-gradient(135deg, #2b1f0e, #4a381b)' }}
+        >
+          {/* Floral design for Left Flap */}
+          <svg viewBox="0 0 420 270" className="absolute inset-0 w-full h-full pointer-events-none">
+            <g opacity="0.8" filter="url(#gold-foil-emboss)">
+              <use href="#floral-rose" x="40" y="80" transform="scale(1.2)" />
+              <use href="#floral-rose" x="45" y="190" transform="scale(0.9) rotate(45)" />
+              <use href="#floral-sprig" x="10" y="30" transform="rotate(30) scale(1.1)" />
+              <use href="#floral-sprig" x="20" y="110" transform="rotate(80) scale(0.9)" />
+              <use href="#floral-sprig" x="15" y="200" transform="rotate(120) scale(1.0)" />
+              <use href="#floral-bud" x="70" y="130" transform="rotate(45) scale(0.9)" />
+            </g>
+            {/* Opaque Gold Speckles / Hot foil dust */}
+            <g fill="url(#gold-foil-stroke)" filter="url(#gold-foil-emboss)" opacity="0.9">
+              <circle cx="85" cy="55" r="1.5" />
+              <circle cx="92" cy="58" r="0.8" />
+              <circle cx="80" cy="50" r="1.0" />
+              <circle cx="105" cy="140" r="1.5" />
+              <circle cx="100" cy="146" r="0.8" />
+              <circle cx="110" cy="135" r="1.0" />
+              <circle cx="70" cy="210" r="1.2" />
+              <circle cx="77" cy="216" r="0.7" />
+            </g>
+          </svg>
+        </div>
+        
         <div className="absolute inset-0 z-20 pointer-events-none"
-          style={{ clipPath: "polygon(100% 0, 50% 50%, 100% 100%)", background: 'linear-gradient(225deg, #2b1f0e, #4a381b)' }} />
+          style={{ clipPath: "polygon(100% 0, 50% 50%, 100% 100%)", background: 'linear-gradient(225deg, #2b1f0e, #4a381b)' }}
+        >
+          {/* Floral design for Right Flap */}
+          <svg viewBox="0 0 420 270" className="absolute inset-0 w-full h-full pointer-events-none">
+            <g opacity="0.8" transform="translate(420, 0) scale(-1, 1)" filter="url(#gold-foil-emboss)">
+              <use href="#floral-rose" x="40" y="90" transform="scale(1.2) rotate(-15)" />
+              <use href="#floral-rose" x="45" y="180" transform="scale(0.9) rotate(35)" />
+              <use href="#floral-sprig" x="10" y="40" transform="rotate(25) scale(1.1)" />
+              <use href="#floral-sprig" x="20" y="120" transform="rotate(75) scale(0.9)" />
+              <use href="#floral-sprig" x="15" y="210" transform="rotate(115) scale(1.0)" />
+              <use href="#floral-bud" x="70" y="140" transform="rotate(40) scale(0.9)" />
+            </g>
+            {/* Opaque Gold Speckles / Hot foil dust (Right Flap) */}
+            <g fill="url(#gold-foil-stroke)" filter="url(#gold-foil-emboss)" opacity="0.9">
+              <circle cx="335" cy="55" r="1.5" />
+              <circle cx="328" cy="58" r="0.8" />
+              <circle cx="340" cy="50" r="1.0" />
+              <circle cx="315" cy="140" r="1.5" />
+              <circle cx="320" cy="146" r="0.8" />
+              <circle cx="310" cy="135" r="1.0" />
+              <circle cx="350" cy="210" r="1.2" />
+              <circle cx="343" cy="216" r="0.7" />
+            </g>
+          </svg>
+        </div>
 
         {/* Bottom flap */}
         <div className="absolute inset-0 z-30 pointer-events-none"
-          style={{ clipPath: "polygon(0 100%, 50% 50%, 100% 100%)", background: 'linear-gradient(0deg, #3a2c16, #22180b)' }} />
+          style={{ clipPath: "polygon(0 100%, 50% 50%, 100% 100%)", background: 'linear-gradient(0deg, #3a2c16, #22180b)' }}
+        >
+          {/* Floral design for Bottom Flap */}
+          <svg viewBox="0 0 420 270" className="absolute inset-0 w-full h-full pointer-events-none">
+            <g opacity="0.8" filter="url(#gold-foil-emboss)">
+              <use href="#floral-rose" x="210" y="235" transform="scale(1.3) rotate(10)" />
+              <use href="#floral-rose" x="110" y="225" transform="scale(1.0) rotate(-45)" />
+              <use href="#floral-rose" x="310" y="225" transform="scale(1.0) rotate(45)" />
+              <use href="#floral-sprig" x="140" y="240" transform="rotate(-60) scale(0.95)" />
+              <use href="#floral-sprig" x="280" y="240" transform="rotate(60) scale(0.95)" />
+              <use href="#floral-sprig" x="70" y="230" transform="rotate(-40) scale(1.0)" />
+              <use href="#floral-sprig" x="350" y="230" transform="rotate(40) scale(1.0)" />
+              <use href="#floral-bud" x="170" y="220" transform="rotate(-15) scale(0.85)" />
+              <use href="#floral-bud" x="250" y="220" transform="rotate(15) scale(0.85)" />
+            </g>
+            {/* Opaque Gold Speckles / Hot foil dust (Bottom Flap) */}
+            <g fill="url(#gold-foil-stroke)" filter="url(#gold-foil-emboss)" opacity="0.9">
+              <circle cx="160" cy="205" r="1.3" />
+              <circle cx="260" cy="205" r="1.3" />
+              <circle cx="210" cy="190" r="1.0" />
+              <circle cx="80" cy="245" r="1.5" />
+              <circle cx="340" cy="245" r="1.5" />
+            </g>
+          </svg>
+        </div>
 
         {/* Card inside */}
         <motion.div
@@ -327,21 +474,11 @@ const EnvelopeReveal = ({ setRevealState, onOpen }) => {
           className="absolute top-2 bottom-2 left-2 right-2 rounded-lg flex flex-col items-center justify-center text-center p-4"
           style={{ background: 'linear-gradient(145deg, #FCFAF7, #FAF8F5)', border: '1.5px solid rgba(201,168,76,0.3)' }}
         >
-          <p className="font-sans-custom text-[8px] tracking-[0.4em] uppercase text-gold-dark opacity-75 mb-2">You're Invited</p>
-          <div className="flex gap-3 my-2">
-            <div className="relative">
-              <img src="/groom.png" className="w-16 h-22 md:w-20 md:h-28 object-cover rounded-md shadow-lg" alt="groom"
-                style={{ border: '1.5px solid rgba(212,146,146,0.4)' }} />
-            </div>
-            <div className="flex items-center">
-              <span className="font-display text-3xl text-[#c9a84c]">&</span>
-            </div>
-            <div className="relative">
-              <img src="/bride.png" className="w-16 h-22 md:w-20 md:h-28 object-cover rounded-md shadow-lg" alt="bride"
-                style={{ border: '1.5px solid rgba(212,146,146,0.4)' }} />
-            </div>
+          <p className="font-sans-custom text-[8px] tracking-[0.4em] uppercase text-gold-dark opacity-75 mb-1">You're Invited</p>
+          <div className="my-1 flex justify-center items-center">
+            <img src="/couple.png" className="w-20 h-28 md:w-28 md:h-36 object-contain" alt="traditional wedding couple" />
           </div>
-          <p className="font-serif-custom text-gold-dark text-xs italic opacity-70 mt-1">September 10 · 2026</p>
+          <p className="font-serif-custom text-gold-dark text-xs italic opacity-70">September 10 · 2026</p>
         </motion.div>
 
         {/* Top flap */}
@@ -358,25 +495,32 @@ const EnvelopeReveal = ({ setRevealState, onOpen }) => {
               clipPath: "polygon(0 0, 100% 0, 50% 50%)",
               background: 'linear-gradient(180deg, #4a381b, #22180b)',
               backfaceVisibility: "hidden"
-            }}>
-            {/* Wax Seal */}
-            <motion.div
-              animate={isOpening ? { opacity: 0, scale: 0.8 } : { opacity: 1, scale: 1 }}
-              transition={{ duration: 0.3 }}
-              className="absolute left-1/2 -translate-x-1/2 pointer-events-auto cursor-pointer"
-              style={{ top: '30%' }}
-              onClick={(e) => { e.stopPropagation(); if (!isOpening) handleOpen(); }}
-            >
-              <div className="w-14 h-14 md:w-16 md:h-16 rounded-full flex items-center justify-center relative group-hover:scale-110 transition-transform duration-300"
-                style={{
-                  background: 'radial-gradient(circle at 35% 35%, #f0d583, #8a6a20)',
-                  border: '2px solid rgba(201,168,76,0.5)',
-                  boxShadow: '0 4px 20px rgba(42,30,15,0.4), inset 0 1px 0 rgba(201,168,76,0.2)'
-                }}>
-                <span className="font-display text-[#faf8f5] text-2xl leading-none pb-1">N&D</span>
-              </div>
-            </motion.div>
+            }}
+          >
+            {/* Floral design for Top Flap */}
+            <svg viewBox="0 0 420 270" className="absolute inset-0 w-full h-full pointer-events-none">
+              <g opacity="0.8" filter="url(#gold-foil-emboss)">
+                <use href="#floral-rose" x="210" y="35" transform="scale(1.3) rotate(180)" />
+                <use href="#floral-rose" x="110" y="45" transform="scale(1.0) rotate(135)" />
+                <use href="#floral-rose" x="310" y="45" transform="scale(1.0) rotate(225)" />
+                <use href="#floral-sprig" x="140" y="30" transform="rotate(120) scale(0.95)" />
+                <use href="#floral-sprig" x="280" y="30" transform="rotate(-120) scale(0.95)" />
+                <use href="#floral-sprig" x="70" y="40" transform="rotate(140) scale(1.0)" />
+                <use href="#floral-sprig" x="350" y="40" transform="rotate(-140) scale(1.0)" />
+                <use href="#floral-bud" x="170" y="50" transform="rotate(165) scale(0.85)" />
+                <use href="#floral-bud" x="250" y="50" transform="rotate(195) scale(0.85)" />
+              </g>
+              {/* Opaque Gold Speckles / Hot foil dust (Top Flap) */}
+              <g fill="url(#gold-foil-stroke)" filter="url(#gold-foil-emboss)" opacity="0.9">
+                <circle cx="160" cy="45" r="1.3" />
+                <circle cx="260" cy="45" r="1.3" />
+                <circle cx="210" cy="60" r="1.0" />
+                <circle cx="90" cy="25" r="1.5" />
+                <circle cx="330" cy="25" r="1.5" />
+              </g>
+            </svg>
           </div>
+
           {/* Back */}
           <div className="absolute inset-0"
             style={{
@@ -384,6 +528,132 @@ const EnvelopeReveal = ({ setRevealState, onOpen }) => {
               background: '#160e06',
               transform: "rotateX(180deg)", backfaceVisibility: "hidden"
             }} />
+
+          {/* Wax Seal (Outside Front clip-path to prevent clipping, rotates with top flap) */}
+          <motion.div
+            animate={isOpening ? { opacity: 0, scale: 0.8 } : { opacity: 1, scale: 1 }}
+            transition={{ duration: 0.3 }}
+            className="absolute left-1/2 top-1/2 pointer-events-auto cursor-pointer"
+            style={{ 
+              x: "-50%",
+              y: "-50%",
+              transformOrigin: "center",
+              backfaceVisibility: "hidden"
+            }}
+            onClick={(e) => { e.stopPropagation(); if (!isOpening) handleOpen(); }}
+          >
+            <div className="w-16 h-16 md:w-20 md:h-20 flex items-center justify-center relative group-hover:scale-110 transition-transform duration-300">
+              <svg viewBox="0 0 100 100" className="w-full h-full drop-shadow-[0_10px_20px_rgba(0,0,0,0.5)]">
+                <defs>
+                  {/* Gold base gradient */}
+                  <radialGradient id="gold-wax-base" cx="30%" cy="30%" r="70%">
+                    <stop offset="0%" stopColor="#fff7d6" />
+                    <stop offset="25%" stopColor="#eec765" />
+                    <stop offset="60%" stopColor="#c59d3f" />
+                    <stop offset="85%" stopColor="#87621f" />
+                    <stop offset="100%" stopColor="#4e340a" />
+                  </radialGradient>
+
+                  {/* Bevel highlight gradient */}
+                  <linearGradient id="gold-bevel" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stopColor="#ffffff" stopOpacity="0.8" />
+                    <stop offset="30%" stopColor="#ffd875" stopOpacity="0.3" />
+                    <stop offset="70%" stopColor="#5c4210" stopOpacity="0.7" />
+                    <stop offset="100%" stopColor="#2e1f03" stopOpacity="0.9" />
+                  </linearGradient>
+
+                  {/* Crest Emboss Filter for 3D engraving effect */}
+                  <filter id="crest-emboss" x="-20%" y="-20%" width="140%" height="140%">
+                    {/* Bottom-Right Dark Shadow */}
+                    <feOffset dx="0.6" dy="0.6" in="SourceAlpha" result="offset-dark"/>
+                    <feGaussianBlur stdDeviation="0.5" in="offset-dark" result="blur-dark"/>
+                    <feFlood floodColor="#3a2503" floodOpacity="0.95" result="flood-dark"/>
+                    <feComposite operator="in" in="flood-dark" in2="blur-dark" result="shadow-dark"/>
+                    
+                    {/* Top-Left Light Highlight */}
+                    <feOffset dx="-0.6" dy="-0.6" in="SourceAlpha" result="offset-light"/>
+                    <feGaussianBlur stdDeviation="0.4" in="offset-light" result="blur-light"/>
+                    <feFlood floodColor="#ffffff" floodOpacity="0.9" result="flood-light"/>
+                    <feComposite operator="in" in="flood-light" in2="blur-light" result="shadow-light"/>
+                    
+                    {/* Merge shadow, highlight, and crest */}
+                    <feMerge>
+                      <feMergeNode in="shadow-dark"/>
+                      <feMergeNode in="shadow-light"/>
+                      <feMergeNode in="SourceGraphic"/>
+                    </feMerge>
+                  </filter>
+
+                  {/* Rim 3D Bump filter */}
+                  <filter id="rim-3d" x="-10%" y="-10%" width="120%" height="120%">
+                    <feGaussianBlur stdDeviation="1" result="blur" />
+                    <feSpecularLighting in="blur" surfaceScale="3" specularConstant="1.2" specularExponent="15" lightingColor="#ffffff" result="spec">
+                      <feDistantLight azimuth="225" elevation="50" />
+                    </feSpecularLighting>
+                    <feComposite in="spec" in2="SourceGraphic" operator="in" result="spec-on-color" />
+                    <feMerge>
+                      <feMergeNode in="SourceGraphic" />
+                      <feMergeNode in="spec-on-color" />
+                    </feMerge>
+                  </filter>
+                </defs>
+
+                {/* Base organic wax shape */}
+                <path
+                  d="M 50 3 C 62 2, 75 7, 85 15 C 94 24, 98 38, 97 52 C 96 66, 90 79, 79 88 C 67 96, 51 98, 37 95 C 23 91, 11 80, 6 66 C 1 52, 2 38, 9 25 C 16 12, 31 4, 50 3 Z"
+                  fill="url(#gold-wax-base)"
+                />
+
+                {/* Raised outer ring border (volumetric rim) */}
+                <path
+                  d="M 50 7 C 60 6, 71 10, 79 18 C 87 26, 91 38, 90 50 C 89 62, 83 73, 73 81 C 63 88, 48 90, 36 87 C 24 83, 14 73, 10 61 C 6 49, 7 36, 13 25 C 19 14, 32 8, 50 7 Z"
+                  fill="none"
+                  stroke="url(#gold-bevel)"
+                  strokeWidth="5"
+                  filter="url(#rim-3d)"
+                />
+
+                {/* Flat inner stamp area (recessed circle) */}
+                <path
+                  d="M 50 14 C 58 14, 66 17, 72 23 C 78 29, 81 37, 81 45 C 81 53, 78 61, 72 67 C 66 73, 58 76, 50 76 C 42 76, 34 73, 28 67 C 22 61, 19 53, 19 45 C 19 37, 22 29, 28 23 C 34 17, 42 14, 50 14 Z"
+                  fill="#87621f"
+                  opacity="0.18"
+                />
+
+                {/* Crest group (Coat of arms) */}
+                <g filter="url(#crest-emboss)">
+                  {/* Crown */}
+                  <path d="M 43 28 L 38 22 L 44 25 L 50 20 L 56 25 L 62 22 L 57 28 Z" fill="#FFECA8" stroke="#4e340a" strokeWidth="0.4" />
+                  <circle cx="38" cy="21.5" r="0.6" fill="#ffffff" />
+                  <circle cx="50" cy="19.5" r="0.6" fill="#ffffff" />
+                  <circle cx="62" cy="21.5" r="0.6" fill="#ffffff" />
+
+                  {/* Shield */}
+                  <path d="M 43 30 L 57 30 C 57 30, 57 42, 50 49 C 43 42, 43 30, 43 30 Z" fill="#FFECA8" stroke="#4e340a" strokeWidth="0.5" />
+                  <path d="M 44.5 31.5 L 55.5 31.5 C 55.5 31.5, 55.5 41, 50 47.5 C 44.5 41, 44.5 31.5, 44.5 31.5 Z" fill="none" stroke="#87621f" strokeWidth="0.3" />
+
+                  {/* Detailed Lion Left */}
+                  <path d="M 33 48 C 33 46, 32 45, 32 43 C 32 41, 33 40, 34 40 C 35 40, 36 41, 36 43 C 36 44, 35 45, 35 46 L 37 48 C 36 49, 36 50, 37 51 L 35 53 C 34 52, 33 50, 33 48 Z" fill="#FFECA8" stroke="#4e340a" strokeWidth="0.3" />
+                  <path d="M 37 48 C 37 45, 36 43, 37 41 C 38 39, 40 38, 41 38 L 41 35 C 39 35, 38 36, 37 37 C 35 37, 34 35, 35 33 C 36 31, 38 31, 40 33 L 41 35 L 42 34 C 41 33, 40 32, 39 30 M 41 38 C 41 40, 40 42, 39 44 L 41 48" fill="none" stroke="#FFECA8" strokeWidth="0.8" strokeLinecap="round" />
+                  <path d="M 34 52 C 34 54, 32 55, 30 55 C 28 55, 27 53, 28 51 C 29 49, 31 50, 33 51" fill="none" stroke="#FFECA8" strokeWidth="0.6" strokeLinecap="round" />
+
+                  {/* Detailed Lion Right */}
+                  <path d="M 67 48 C 67 46, 68 45, 68 43 C 68 41, 67 40, 66 40 C 65 40, 64 41, 64 43 C 64 44, 65 45, 65 46 L 63 48 C 64 49, 64 50, 63 51 L 65 53 C 66 52, 67 50, 67 48 Z" fill="#FFECA8" stroke="#4e340a" strokeWidth="0.3" />
+                  <path d="M 63 48 C 63 45, 64 43, 63 41 C 62 39, 60 38, 59 38 L 59 35 C 61 35, 62 36, 63 37 C 65 37, 66 35, 65 33 C 64 31, 62 31, 60 33 L 59 35 L 58 34 C 59 33, 60 32, 61 30 M 59 38 C 59 40, 60 42, 61 44 L 59 48" fill="none" stroke="#FFECA8" strokeWidth="0.8" strokeLinecap="round" />
+                  <path d="M 66 52 C 66 54, 68 55, 70 55 C 72 55, 73 53, 72 51 C 71 49, 69 50, 67 51" fill="none" stroke="#FFECA8" strokeWidth="0.6" strokeLinecap="round" />
+
+                  {/* Scroll Ribbon at the bottom */}
+                  <path d="M 33 52 C 40 56, 60 56, 67 52 C 65 50, 63 50, 62 50 C 56 52, 44 52, 38 50 C 37 50, 35 50, 33 52 Z" fill="#FFECA8" stroke="#4e340a" strokeWidth="0.4" />
+                  <path d="M 33 52 L 30 55 L 34 56 Z M 67 52 L 70 55 L 66 56 Z" fill="#87621f" stroke="#4e340a" strokeWidth="0.3" />
+
+                  {/* Central monogram letters N & D inside shield grid quadrants */}
+                  <path d="M 46.5 34 L 46.5 43.5 M 46.5 36.5 L 50 42.5 M 50.2 34 L 50.2 43 M 45.5 34 L 47.5 34 M 49.2 43 L 51.2 43" fill="none" stroke="#4e340a" strokeWidth="0.8" strokeLinecap="round" />
+                  <path d="M 50 38.5 Q 49.2 37.2 50 36.5 Q 50.8 37.2 50 38.5 Q 48.5 40 50 41.5 C 50.8 41.5 51.5 40.5 52 39.5" fill="none" stroke="#87621f" strokeWidth="0.5" strokeLinecap="round" />
+                  <path d="M 52.5 34 L 52.5 43 M 52.5 34 C 52.5 34, 55.5 34, 55.5 38.5 C 55.5 43, 52.5 43, 52.5 43 M 51.5 34 L 53.5 34 M 51.5 43 L 54.5 43" fill="none" stroke="#4e340a" strokeWidth="0.8" strokeLinecap="round" />
+                </g>
+              </svg>
+            </div>
+          </motion.div>
         </motion.div>
       </div>
 
