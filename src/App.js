@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import Countdown from 'react-countdown';
 import { motion, AnimatePresence } from 'framer-motion';
-import { MapPin, Calendar, Clock, Heart, ChevronDown, Volume2, VolumeX } from 'lucide-react';
+import { MapPin, Calendar, Clock, Heart, ChevronDown, ChevronUp, ChevronRight, Volume2, VolumeX } from 'lucide-react';
 import { db } from './firebase';
 import { collection, addDoc } from 'firebase/firestore';
 import confetti from 'canvas-confetti';
@@ -291,30 +291,30 @@ const EnvelopeReveal = ({ setRevealState, onOpen }) => {
 
           {/* Hot-foil Emboss/Deboss filter for 3D paper indentation look */}
           <filter id="gold-foil-emboss" x="-10%" y="-10%" width="120%" height="120%">
-            <feOffset dx="-0.4" dy="-0.4" in="SourceAlpha" result="offset-light"/>
-            <feGaussianBlur stdDeviation="0.3" in="offset-light" result="blur-light"/>
-            <feFlood floodColor="#ffffff" floodOpacity="0.8" result="flood-light"/>
-            <feComposite operator="in" in="flood-light" in2="blur-light" result="light-highlight"/>
+            <feOffset dx="-0.4" dy="-0.4" in="SourceAlpha" result="offset-light" />
+            <feGaussianBlur stdDeviation="0.3" in="offset-light" result="blur-light" />
+            <feFlood floodColor="#ffffff" floodOpacity="0.8" result="flood-light" />
+            <feComposite operator="in" in="flood-light" in2="blur-light" result="light-highlight" />
 
-            <feOffset dx="0.4" dy="0.4" in="SourceAlpha" result="offset-dark"/>
-            <feGaussianBlur stdDeviation="0.3" in="offset-dark" result="blur-dark"/>
-            <feFlood floodColor="#1e1302" floodOpacity="0.95" result="flood-dark"/>
-            <feComposite operator="in" in="flood-dark" in2="blur-dark" result="dark-shadow"/>
+            <feOffset dx="0.4" dy="0.4" in="SourceAlpha" result="offset-dark" />
+            <feGaussianBlur stdDeviation="0.3" in="offset-dark" result="blur-dark" />
+            <feFlood floodColor="#1e1302" floodOpacity="0.95" result="flood-dark" />
+            <feComposite operator="in" in="flood-dark" in2="blur-dark" result="dark-shadow" />
 
             <feMerge>
-              <feMergeNode in="dark-shadow"/>
-              <feMergeNode in="light-highlight"/>
-              <feMergeNode in="SourceGraphic"/>
+              <feMergeNode in="dark-shadow" />
+              <feMergeNode in="light-highlight" />
+              <feMergeNode in="SourceGraphic" />
             </feMerge>
           </filter>
 
           <g id="floral-rose">
-            <path d="M0,0 C1.5,-1 3,0 3.5,1.5 C3.8,3 2.5,4.5 1,4.5 C-1,4.5 -2.5,3 -2.2,1 C-1.8,-1.5 1,-3 3,-3 C5.5,-3 7.5,-0.5 7.2,2.5 C6.8,5.8 3.5,8 -0.2,7.5 C-4.2,7 -7,3.5 -6.2,-1 C-5.2,-6 -1,-9.5 4,-8.8 C9.5,-8 13.5,-3 12.8,2.8 C12,9 -1,13.8 -7,12 C-13,10 -17.5,3.5 -16,-3 C-14,-10.5 -7,-16 1,-16.5 C9.5,-17 17.5,-10 18, -1 C18.5,8 11.5,16.5 2,17.5 C-7.5,18.5 -16.5,11 -18,2 C-19,-6.5 -12,-15.5 -3.5,-17.8 C5,-20 15,-14 18,-6.5" 
-                  fill="none" stroke="url(#gold-foil-stroke)" strokeWidth="1.2" strokeLinecap="round" />
-            <path d="M-10,-15 C-4,-23 10,-24 17,-17 C24,-10 25,4 20,12 C15,20 2,24 -8,20 C-18,16 -23,4 -19,-6" 
-                  fill="none" stroke="url(#gold-foil-stroke)" strokeWidth="1" strokeLinecap="round" />
-            <path d="M-22,-3 C-25,-12 -17,-22 -7,-24 C3,-26 15,-20 20,-12 M23,-1 C26,8 20,19 10,23 C0,27 -12,24 -19,17" 
-                  fill="none" stroke="url(#gold-foil-stroke)" strokeWidth="0.8" strokeLinecap="round" opacity="0.85" />
+            <path d="M0,0 C1.5,-1 3,0 3.5,1.5 C3.8,3 2.5,4.5 1,4.5 C-1,4.5 -2.5,3 -2.2,1 C-1.8,-1.5 1,-3 3,-3 C5.5,-3 7.5,-0.5 7.2,2.5 C6.8,5.8 3.5,8 -0.2,7.5 C-4.2,7 -7,3.5 -6.2,-1 C-5.2,-6 -1,-9.5 4,-8.8 C9.5,-8 13.5,-3 12.8,2.8 C12,9 -1,13.8 -7,12 C-13,10 -17.5,3.5 -16,-3 C-14,-10.5 -7,-16 1,-16.5 C9.5,-17 17.5,-10 18, -1 C18.5,8 11.5,16.5 2,17.5 C-7.5,18.5 -16.5,11 -18,2 C-19,-6.5 -12,-15.5 -3.5,-17.8 C5,-20 15,-14 18,-6.5"
+              fill="none" stroke="url(#gold-foil-stroke)" strokeWidth="1.2" strokeLinecap="round" />
+            <path d="M-10,-15 C-4,-23 10,-24 17,-17 C24,-10 25,4 20,12 C15,20 2,24 -8,20 C-18,16 -23,4 -19,-6"
+              fill="none" stroke="url(#gold-foil-stroke)" strokeWidth="1" strokeLinecap="round" />
+            <path d="M-22,-3 C-25,-12 -17,-22 -7,-24 C3,-26 15,-20 20,-12 M23,-1 C26,8 20,19 10,23 C0,27 -12,24 -19,17"
+              fill="none" stroke="url(#gold-foil-stroke)" strokeWidth="0.8" strokeLinecap="round" opacity="0.85" />
             {/* Fine calligraphic leaf/petal line shading for realistic sketch feel */}
             <path d="M -5,-10 Q -2,-13 2,-11 M 5,-8 Q 8,-9 10,-6 M 8,1 Q 10,4 8,8 M -2,8 Q -5,9 -8,6 M -10,0 Q -12,-3 -10,-6" fill="none" stroke="url(#gold-foil-stroke)" strokeWidth="0.5" strokeLinecap="round" opacity="0.75" />
             <path d="M -12,8 Q -7,14 0,13 M 5,12 Q 10,10 12,5 M 12,-3 Q 14,-7 11,-11" fill="none" stroke="url(#gold-foil-stroke)" strokeWidth="0.5" strokeLinecap="round" opacity="0.75" />
@@ -408,7 +408,7 @@ const EnvelopeReveal = ({ setRevealState, onOpen }) => {
             </g>
           </svg>
         </div>
-        
+
         <div className="absolute inset-0 z-20 pointer-events-none"
           style={{ clipPath: "polygon(100% 0, 50% 50%, 100% 100%)", background: 'linear-gradient(225deg, #2b1f0e, #4a381b)' }}
         >
@@ -534,7 +534,7 @@ const EnvelopeReveal = ({ setRevealState, onOpen }) => {
             animate={isOpening ? { opacity: 0, scale: 0.8 } : { opacity: 1, scale: 1 }}
             transition={{ duration: 0.3 }}
             className="absolute left-1/2 top-1/2 pointer-events-auto cursor-pointer"
-            style={{ 
+            style={{
               x: "-50%",
               y: "-50%",
               transformOrigin: "center",
@@ -565,22 +565,22 @@ const EnvelopeReveal = ({ setRevealState, onOpen }) => {
                   {/* Crest Emboss Filter for 3D engraving effect */}
                   <filter id="crest-emboss" x="-20%" y="-20%" width="140%" height="140%">
                     {/* Bottom-Right Dark Shadow */}
-                    <feOffset dx="0.6" dy="0.6" in="SourceAlpha" result="offset-dark"/>
-                    <feGaussianBlur stdDeviation="0.5" in="offset-dark" result="blur-dark"/>
-                    <feFlood floodColor="#3a2503" floodOpacity="0.95" result="flood-dark"/>
-                    <feComposite operator="in" in="flood-dark" in2="blur-dark" result="shadow-dark"/>
-                    
+                    <feOffset dx="0.6" dy="0.6" in="SourceAlpha" result="offset-dark" />
+                    <feGaussianBlur stdDeviation="0.5" in="offset-dark" result="blur-dark" />
+                    <feFlood floodColor="#3a2503" floodOpacity="0.95" result="flood-dark" />
+                    <feComposite operator="in" in="flood-dark" in2="blur-dark" result="shadow-dark" />
+
                     {/* Top-Left Light Highlight */}
-                    <feOffset dx="-0.6" dy="-0.6" in="SourceAlpha" result="offset-light"/>
-                    <feGaussianBlur stdDeviation="0.4" in="offset-light" result="blur-light"/>
-                    <feFlood floodColor="#ffffff" floodOpacity="0.9" result="flood-light"/>
-                    <feComposite operator="in" in="flood-light" in2="blur-light" result="shadow-light"/>
-                    
+                    <feOffset dx="-0.6" dy="-0.6" in="SourceAlpha" result="offset-light" />
+                    <feGaussianBlur stdDeviation="0.4" in="offset-light" result="blur-light" />
+                    <feFlood floodColor="#ffffff" floodOpacity="0.9" result="flood-light" />
+                    <feComposite operator="in" in="flood-light" in2="blur-light" result="shadow-light" />
+
                     {/* Merge shadow, highlight, and crest */}
                     <feMerge>
-                      <feMergeNode in="shadow-dark"/>
-                      <feMergeNode in="shadow-light"/>
-                      <feMergeNode in="SourceGraphic"/>
+                      <feMergeNode in="shadow-dark" />
+                      <feMergeNode in="shadow-light" />
+                      <feMergeNode in="SourceGraphic" />
                     </feMerge>
                   </filter>
 
@@ -681,16 +681,43 @@ const EnvelopeReveal = ({ setRevealState, onOpen }) => {
   );
 };
 
-// ══════════════════════════════════════════
-// ── Main Invitation ──
-// ══════════════════════════════════════════
+// ΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉ
+// ΓöÇΓöÇ Main Invitation ΓöÇΓöÇ
+// ΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉ
 const WeddingInvitation = () => {
   const [formData, setFormData] = useState({ name: '', contact: '', status: '', message: '' });
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [revealState, setRevealState] = useState('initial');
   const [isPlaying, setIsPlaying] = useState(false);
+  const [calendarOpen, setCalendarOpen] = useState(false);
   const audioRef = useRef(null);
+
+  const downloadICS = () => {
+    const icsContent = [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//Nimesh and Dasunika//Wedding Invitation//EN",
+      "BEGIN:VEVENT",
+      "UID:nimesh-dasunika-wedding-2026",
+      "DTSTAMP:20260731T050000Z",
+      "DTSTART:20260910T023000Z",
+      "DTEND:20260910T093000Z",
+      "SUMMARY:Nimesh & Dasunika's Wedding Ceremony",
+      "DESCRIPTION:We can't wait to celebrate together in a day filled with love\\, joy\\, and unforgettable memories. Please join us for our wedding ceremony!",
+      "LOCATION:The Tea Tree Resort\\, Ella\\, Sri Lanka",
+      "END:VEVENT",
+      "END:VCALENDAR"
+    ].join("\r\n");
+
+    const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
+    const link = document.createElement("a");
+    link.href = window.URL.createObjectURL(blob);
+    link.setAttribute("download", "nimesh_dasunika_wedding.ics");
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
 
   useEffect(() => {
     audioRef.current = new Audio('/music.mp3');
@@ -953,6 +980,9 @@ const WeddingInvitation = () => {
                   transition={{ duration: 0.9, delay: 0.2 }}
                   className="glass-card p-10 text-center flex-1 max-w-xs transition-all duration-500"
                 >
+                  <div className="w-24 h-32 mx-auto mb-6 overflow-hidden rounded-2xl border border-[#c9a84c]/30 shadow-[0_8px_20px_rgba(22,50,32,0.08)]">
+                    <img src="/groom.png" alt="Nimesh" className="w-full h-full object-cover" />
+                  </div>
                   <p className="font-sans-custom text-[8px] uppercase tracking-[0.35em] text-rose font-medium mb-4">
                     Beloved Son of
                   </p>
@@ -988,6 +1018,9 @@ const WeddingInvitation = () => {
                   transition={{ duration: 0.9, delay: 0.2 }}
                   className="glass-card p-10 text-center flex-1 max-w-xs transition-all duration-500"
                 >
+                  <div className="w-24 h-32 mx-auto mb-6 overflow-hidden rounded-2xl border border-[#c9a84c]/30 shadow-[0_8px_20px_rgba(22,50,32,0.08)]">
+                    <img src="/bride.png" alt="Dasunika" className="w-full h-full object-cover" />
+                  </div>
                   <p className="font-sans-custom text-[8px] uppercase tracking-[0.35em] text-rose font-medium mb-4">
                     Beloved Daughter of
                   </p>
@@ -1071,17 +1104,95 @@ const WeddingInvitation = () => {
                 ))}
               </div>
 
-              <motion.a
-                href="https://maps.app.goo.gl/TeNUFhHxwHUs887G7"
-                target="_blank" rel="noreferrer"
-                whileHover={{ scale: 1.04 }}
-                whileTap={{ scale: 0.97 }}
-                className="glow-btn inline-flex items-center gap-3 text-white px-10 py-4 rounded-full font-sans-custom text-[11px] uppercase tracking-[0.3em] font-medium shadow-[0_0_40px_rgba(212,146,146,0.3)]"
-                style={{ background: 'linear-gradient(135deg, var(--rose-dark), var(--rose), var(--rose-dark))' }}
-              >
-                <MapPin size={14} />
-                Get Directions
-              </motion.a>
+              <div className="flex flex-col items-center justify-center gap-6 max-w-sm mx-auto mt-6">
+                <motion.a
+                  href="https://maps.app.goo.gl/TeNUFhHxwHUs887G7"
+                  target="_blank" rel="noreferrer"
+                  whileHover={{ scale: 1.04 }}
+                  whileTap={{ scale: 0.97 }}
+                  className="glow-btn w-full inline-flex items-center justify-center gap-3 text-white py-4 rounded-full font-sans-custom text-[11px] uppercase tracking-[0.3em] font-medium shadow-[0_0_40px_rgba(212,146,146,0.3)]"
+                  style={{ background: 'linear-gradient(135deg, var(--rose-dark), var(--rose), var(--rose-dark))' }}
+                >
+                  <MapPin size={14} />
+                  Get Directions
+                </motion.a>
+
+                {/* Add to Calendar Card Component */}
+                <div className="w-full glass-card border border-green-light/20 rounded-2xl overflow-hidden shadow-sm transition-all duration-300">
+                  {/* Card Header (clickable to toggle) */}
+                  <div
+                    onClick={() => setCalendarOpen(!calendarOpen)}
+                    className="flex items-center justify-between p-4 cursor-pointer hover:bg-green-light/5 transition-colors"
+                  >
+                    <div className="flex items-center gap-4">
+                      {/* Icon */}
+                      <div className="w-10 h-10 rounded-full flex items-center justify-center bg-gold/15 border border-gold/30">
+                        <Calendar size={18} className="text-gold" />
+                      </div>
+                      {/* Labels */}
+                      <div className="text-left">
+                        <p className="font-serif-custom text-base font-semibold text-green-dark">Add to Calendar</p>
+                        <p className="font-sans-custom text-[9px] text-green-dark/60 tracking-wider">Save the date to your calendar</p>
+                      </div>
+                    </div>
+                    {/* Toggle Button */}
+                    <div className="w-8 h-8 rounded-full flex items-center justify-center bg-green-dark/5 text-green-dark">
+                      {calendarOpen ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+                    </div>
+                  </div>
+
+                  {/* Dropdown Options */}
+                  <AnimatePresence>
+                    {calendarOpen && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: 'auto', opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.3 }}
+                        className="border-t border-green-light/10 overflow-hidden"
+                      >
+                        <div className="p-2 space-y-1">
+                          {/* Google Calendar */}
+                          <a
+                            href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Nimesh+%26+Dasunika%27s+Wedding+Ceremony&dates=20260910T023000Z/20260910T093000Z&details=We+can%27t+wait+to+celebrate+together+in+a+day+filled+with+love%2C+joy%2C+and+unforgettable+memories.+Please+join+us+for+our+wedding+ceremony%21&location=The+Tea+Tree+Resort%2C+Ella%2C+Sri+Lanka"
+                            target="_blank"
+                            rel="noreferrer"
+                            className="flex items-center justify-between p-3 rounded-xl hover:bg-green-light/10 transition-colors"
+                          >
+                            <div className="flex items-center gap-3">
+                              {/* Google Calendar SVG */}
+                              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" className="w-6 h-6">
+                                <rect x="6" y="6" width="36" height="36" rx="8" fill="#fff" stroke="#4285F4" strokeWidth="3" />
+                                <rect x="6" y="6" width="36" height="12" rx="4" fill="#4285F4" />
+                                <text x="24" y="34" fill="#1A73E8" fontSize="18" fontWeight="bold" fontFamily="sans-serif" textAnchor="middle">31</text>
+                              </svg>
+                              <span className="font-serif-custom text-sm font-medium text-green-dark">Google Calendar</span>
+                            </div>
+                            <ChevronRight size={16} className="text-green-dark/45" />
+                          </a>
+
+                          {/* Apple Calendar / Outlook */}
+                          <button
+                            onClick={downloadICS}
+                            className="w-full flex items-center justify-between p-3 rounded-xl hover:bg-green-light/10 transition-colors text-left"
+                          >
+                            <div className="flex items-center gap-3">
+                              {/* Apple Calendar SVG */}
+                              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" className="w-6 h-6">
+                                <rect x="6" y="6" width="36" height="36" rx="8" fill="#ff3b30" />
+                                <rect x="6" y="18" width="36" height="24" rx="4" fill="#fff" />
+                                <text x="24" y="36" fill="#000" fontSize="18" fontWeight="bold" fontFamily="sans-serif" textAnchor="middle">17</text>
+                              </svg>
+                              <span className="font-serif-custom text-sm font-medium text-green-dark">Apple Calendar / Outlook</span>
+                            </div>
+                            <ChevronRight size={16} className="text-green-dark/45" />
+                          </button>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              </div>
             </motion.div>
           </section>
 
