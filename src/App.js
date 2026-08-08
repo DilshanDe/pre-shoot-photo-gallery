@@ -475,9 +475,9 @@ const EnvelopeReveal = ({ setRevealState, onOpen }) => {
           style={{ background: 'linear-gradient(145deg, #FCFAF7, #FAF8F5)', border: '1.5px solid rgba(201,168,76,0.3)' }}
         >
           <p className="font-sans-custom text-[8px] tracking-[0.4em] uppercase text-gold-dark opacity-75 mb-1">You're Invited</p>
-          <div className="my-1 flex justify-center items-center">
+          {/* <div className="my-1 flex justify-center items-center">
             <img src="/couple.png" className="w-20 h-28 md:w-28 md:h-36 object-contain" alt="traditional wedding couple" />
-          </div>
+          </div> */}
           <p className="font-serif-custom text-gold-dark text-xs italic opacity-70">September 10 · 2026</p>
         </motion.div>
 
@@ -872,7 +872,7 @@ const WeddingInvitation = () => {
               </motion.p>
 
               {/* Couple images */}
-              <div className="flex items-center gap-6 mb-10">
+              {/* <div className="flex items-center gap-6 mb-10">
                 <motion.div
                   initial={{ x: -60, opacity: 0 }}
                   animate={{ x: 0, opacity: 1 }}
@@ -910,7 +910,7 @@ const WeddingInvitation = () => {
                       style={{ border: '1.5px solid rgba(141,166,147,0.35)', boxShadow: '0 20px 60px rgba(22,50,32,0.1)' }} />
                   </div>
                 </motion.div>
-              </div>
+              </div> */}
 
               {/* Names */}
               <motion.h1
@@ -980,9 +980,9 @@ const WeddingInvitation = () => {
                   transition={{ duration: 0.9, delay: 0.2 }}
                   className="glass-card p-10 text-center flex-1 max-w-xs transition-all duration-500"
                 >
-                  <div className="w-24 h-32 mx-auto mb-6 overflow-hidden rounded-2xl border border-[#c9a84c]/30 shadow-[0_8px_20px_rgba(22,50,32,0.08)]">
+                  {/* <div className="w-24 h-32 mx-auto mb-6 overflow-hidden rounded-2xl border border-[#c9a84c]/30 shadow-[0_8px_20px_rgba(22,50,32,0.08)]">
                     <img src="/groom.png" alt="Nimesh" className="w-full h-full object-cover" />
-                  </div>
+                  </div> */}
                   <p className="font-sans-custom text-[8px] uppercase tracking-[0.35em] text-rose font-medium mb-4">
                     Beloved Son of
                   </p>
@@ -1018,9 +1018,9 @@ const WeddingInvitation = () => {
                   transition={{ duration: 0.9, delay: 0.2 }}
                   className="glass-card p-10 text-center flex-1 max-w-xs transition-all duration-500"
                 >
-                  <div className="w-24 h-32 mx-auto mb-6 overflow-hidden rounded-2xl border border-[#c9a84c]/30 shadow-[0_8px_20px_rgba(22,50,32,0.08)]">
+                  {/* <div className="w-24 h-32 mx-auto mb-6 overflow-hidden rounded-2xl border border-[#c9a84c]/30 shadow-[0_8px_20px_rgba(22,50,32,0.08)]">
                     <img src="/bride.png" alt="Dasunika" className="w-full h-full object-cover" />
-                  </div>
+                  </div> */}
                   <p className="font-sans-custom text-[8px] uppercase tracking-[0.35em] text-rose font-medium mb-4">
                     Beloved Daughter of
                   </p>
