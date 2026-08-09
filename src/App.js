@@ -475,9 +475,9 @@ const EnvelopeReveal = ({ setRevealState, onOpen }) => {
           style={{ background: 'linear-gradient(145deg, #FCFAF7, #FAF8F5)', border: '1.5px solid rgba(201,168,76,0.3)' }}
         >
           <p className="font-sans-custom text-[8px] tracking-[0.4em] uppercase text-gold-dark opacity-75 mb-1">You're Invited</p>
-          {/* <div className="my-1 flex justify-center items-center">
-            <img src="/couple.png" className="w-20 h-28 md:w-28 md:h-36 object-contain" alt="traditional wedding couple" />
-          </div> */}
+          <div className="my-1 flex justify-center items-center">
+            <img src="/couple_cartoon.jpg" className="w-16 h-auto md:w-24 object-contain" alt="traditional wedding couple" style={{ mixBlendMode: 'multiply' }} />
+          </div>
           <p className="font-serif-custom text-gold-dark text-xs italic opacity-70">September 10 · 2026</p>
         </motion.div>
 
@@ -685,7 +685,7 @@ const EnvelopeReveal = ({ setRevealState, onOpen }) => {
 // ΓöÇΓöÇ Main Invitation ΓöÇΓöÇ
 // ΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉ
 const WeddingInvitation = () => {
-  const [formData, setFormData] = useState({ name: '', contact: '', status: '', message: '' });
+  const [formData, setFormData] = useState({ name: '', contact: '', status: '', guestCount: 1, message: '' });
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [revealState, setRevealState] = useState('initial');
@@ -757,8 +757,18 @@ const WeddingInvitation = () => {
     e.preventDefault();
     setLoading(true);
     try {
+      const finalGuestCount = formData.status === 'Accept' ? (formData.guestCount || 1) : 0;
+      const dataToSave = {
+        name: formData.name,
+        contact: formData.contact,
+        status: formData.status,
+        guestCount: finalGuestCount,
+        message: formData.message,
+        submittedAt: new Date()
+      };
+
       // 1. Save to Firebase (Existing)
-      await addDoc(collection(db, "rsvp"), { ...formData, submittedAt: new Date() });
+      await addDoc(collection(db, "rsvp"), dataToSave);
 
       // 2. Save to Google Sheets / Excel
       // NOTE: Replace the URL below with your actual Google Apps Script Web App URL
@@ -775,6 +785,7 @@ const WeddingInvitation = () => {
             name: formData.name,
             contact: formData.contact,
             status: formData.status,
+            guestCount: finalGuestCount,
             message: formData.message,
             date: new Date().toLocaleString()
           }),
@@ -787,7 +798,7 @@ const WeddingInvitation = () => {
       } else {
         setSubmitted('decline');
       }
-      setFormData({ name: '', contact: '', status: '', message: '' });
+      setFormData({ name: '', contact: '', status: '', guestCount: 1, message: '' });
     } catch (error) {
       console.error(error);
       alert("Oops! Something went wrong. Please try again.");
@@ -871,46 +882,20 @@ const WeddingInvitation = () => {
                 You are cordially invited
               </motion.p>
 
-              {/* Couple images */}
-              {/* <div className="flex items-center gap-6 mb-10">
-                <motion.div
-                  initial={{ x: -60, opacity: 0 }}
-                  animate={{ x: 0, opacity: 1 }}
-                  transition={{ delay: 1, duration: 1, ease: "easeOut" }}
-                >
-                  <div className="relative">
-                    <div className="absolute -inset-1 rounded-full opacity-40"
-                      style={{ background: 'linear-gradient(135deg, var(--rose), transparent)' }} />
-                    <img src="/groom.png" alt="groom"
-                      className="w-24 h-32 md:w-32 md:h-44 object-cover rounded-2xl relative z-10"
-                      style={{ border: '1.5px solid rgba(141,166,147,0.35)', boxShadow: '0 20px 60px rgba(22,50,32,0.1)' }} />
-                  </div>
-                </motion.div>
-
-                <motion.div
-                  initial={{ scale: 0, rotate: -180 }}
-                  animate={{ scale: 1, rotate: 0 }}
-                  transition={{ delay: 1.2, duration: 0.8, type: "spring" }}
-                  className="flex items-center justify-center w-12 h-12 md:w-16 md:h-16 rounded-full"
-                  style={{ background: 'linear-gradient(135deg, var(--green-dark), var(--green-light))', boxShadow: '0 0 30px rgba(141,166,147,0.25)' }}
-                >
-                  <span className="font-display text-2xl md:text-3xl text-white">&</span>
-                </motion.div>
-
-                <motion.div
-                  initial={{ x: 60, opacity: 0 }}
-                  animate={{ x: 0, opacity: 1 }}
-                  transition={{ delay: 1, duration: 1, ease: "easeOut" }}
-                >
-                  <div className="relative">
-                    <div className="absolute -inset-1 rounded-full opacity-40"
-                      style={{ background: 'linear-gradient(225deg, var(--rose), transparent)' }} />
-                    <img src="/bride.png" alt="bride"
-                      className="w-24 h-32 md:w-32 md:h-44 object-cover rounded-2xl relative z-10"
-                      style={{ border: '1.5px solid rgba(141,166,147,0.35)', boxShadow: '0 20px 60px rgba(22,50,32,0.1)' }} />
-                  </div>
-                </motion.div>
-              </div> */}
+              {/* Couple image */}
+              <motion.div
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 1, duration: 1.2 }}
+                className="mb-8 flex justify-center"
+              >
+                <img
+                  src="/couple_cartoon.jpg"
+                  alt="Nimesh & Dasunika"
+                  className="w-48 h-auto md:w-60 object-contain mx-auto"
+                  style={{ mixBlendMode: 'multiply' }}
+                />
+              </motion.div>
 
               {/* Names */}
               <motion.h1
@@ -969,6 +954,22 @@ const WeddingInvitation = () => {
                   The Couple
                 </h2>
                 <GoldDivider />
+
+                {/* Couple Cartoon Image */}
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 1 }}
+                  className="mt-8 flex justify-center"
+                >
+                  <img
+                    src="/couple_cartoon.jpg"
+                    alt="Nimesh & Dasunika"
+                    className="w-48 h-auto md:w-60 object-contain mx-auto"
+                    style={{ mixBlendMode: 'multiply' }}
+                  />
+                </motion.div>
               </div>
 
               <div className="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-12">
@@ -980,9 +981,6 @@ const WeddingInvitation = () => {
                   transition={{ duration: 0.9, delay: 0.2 }}
                   className="glass-card p-10 text-center flex-1 max-w-xs transition-all duration-500"
                 >
-                  {/* <div className="w-24 h-32 mx-auto mb-6 overflow-hidden rounded-2xl border border-[#c9a84c]/30 shadow-[0_8px_20px_rgba(22,50,32,0.08)]">
-                    <img src="/groom.png" alt="Nimesh" className="w-full h-full object-cover" />
-                  </div> */}
                   <p className="font-sans-custom text-[8px] uppercase tracking-[0.35em] text-rose font-medium mb-4">
                     Beloved Son of
                   </p>
@@ -1018,9 +1016,6 @@ const WeddingInvitation = () => {
                   transition={{ duration: 0.9, delay: 0.2 }}
                   className="glass-card p-10 text-center flex-1 max-w-xs transition-all duration-500"
                 >
-                  {/* <div className="w-24 h-32 mx-auto mb-6 overflow-hidden rounded-2xl border border-[#c9a84c]/30 shadow-[0_8px_20px_rgba(22,50,32,0.08)]">
-                    <img src="/bride.png" alt="Dasunika" className="w-full h-full object-cover" />
-                  </div> */}
                   <p className="font-sans-custom text-[8px] uppercase tracking-[0.35em] text-rose font-medium mb-4">
                     Beloved Daughter of
                   </p>
@@ -1375,6 +1370,41 @@ const WeddingInvitation = () => {
                       ))}
                     </div>
 
+                    <AnimatePresence>
+                      {formData.status === 'Accept' && (
+                        <motion.div
+                          initial={{ opacity: 0, height: 0 }}
+                          animate={{ opacity: 1, height: 'auto' }}
+                          exit={{ opacity: 0, height: 0 }}
+                          transition={{ duration: 0.3 }}
+                          className="space-y-2 text-left overflow-hidden"
+                        >
+                          <label className="font-sans-custom text-[9px] uppercase tracking-[0.2em] text-green-dark/70 block pl-1">
+                            Number of Guests
+                          </label>
+                          <div className="flex items-center justify-between border border-green-light/20 bg-white rounded-xl p-2">
+                            <button
+                              type="button"
+                              onClick={() => setFormData({ ...formData, guestCount: Math.max(1, (formData.guestCount || 1) - 1) })}
+                              className="w-10 h-10 rounded-lg flex items-center justify-center bg-green-dark/5 hover:bg-rose/10 text-green-dark hover:text-rose transition-colors duration-200"
+                            >
+                              <span className="text-lg font-semibold">-</span>
+                            </button>
+                            <span className="font-sans-custom text-sm font-bold text-green-dark px-6">
+                              {formData.guestCount || 1}
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => setFormData({ ...formData, guestCount: Math.min(10, (formData.guestCount || 1) + 1) })}
+                              className="w-10 h-10 rounded-lg flex items-center justify-center bg-green-dark/5 hover:bg-rose/10 text-green-dark hover:text-rose transition-colors duration-200"
+                            >
+                              <span className="text-lg font-semibold">+</span>
+                            </button>
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+
                     <input
                       type="text"
                       placeholder="Contact Number"
@@ -1411,7 +1441,7 @@ const WeddingInvitation = () => {
           <footer className="py-12 text-center relative"
             style={{ borderTop: '1.5px solid rgba(141, 166, 147, 0.2)' }}>
             <p className="font-display text-2xl sm:text-3xl gold-text mb-2">Nimesh & Dasunika</p>
-            <p className="font-sans-custom text-[9px] tracking-[0.4em] uppercase text-[#c9a84c] opacity-60">
+            <p className="font-sans-custom text-[9px] tracking-[0.4em] uppercase text-[#c9a84c]">
               © 2026 · Forever Begins
             </p>
           </footer>
