@@ -772,14 +772,14 @@ const WeddingInvitation = () => {
 
       // 2. Save to Google Sheets / Excel
       // NOTE: Replace the URL below with your actual Google Apps Script Web App URL
-      const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwpCsnLhv21thTexZ-0cCrjifiglT7_HrLEGgcBgJ3WSjToXXTvQZ3t0jKaSM4reexQ/exec";
+      const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbztsIdEEmahfaMQNp7iKLu256SCJKKkjeFRgUfA2H7N2ztWqXpAf2XtFqK_wlvKnGqC/exec";
 
       if (GOOGLE_SCRIPT_URL && !GOOGLE_SCRIPT_URL.includes("YOUR_GOOGLE_SCRIPT_URL_HERE")) {
         await fetch(GOOGLE_SCRIPT_URL, {
           method: "POST",
           mode: "no-cors",
           headers: {
-            "Content-Type": "application/json"
+            "Content-Type": "text/plain"   // ← Fix: application/json is blocked in no-cors mode
           },
           body: JSON.stringify({
             name: formData.name,
